@@ -1,0 +1,1135 @@
+{
+  "date": "2026-12-27T00:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 51062875,
+      "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "title_ja": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "hn_url": "https://news.ycombinator.com/item?id=51062875",
+      "score": 764,
+      "comment_count": 322,
+      "posted_at": "2026-12-26T16:19:19+00:00",
+      "comments": [
+        {
+          "id": 51063265,
+          "author": "bastawhiz",
+          "text": "The chart here suggests that GPT-5 and Qwen 3.8 27b are roughly equivalent, and that sort of comparison is what backs up the assertion in the title. That's just...not right. Qwen 3.8 27b isn't bad, but it's a long stretch from what GPT-5 gave us: smaller context window, more prone to context collapse, fiddly function calling, getting caught in loops, etc. This is based on their own benchmark, ECI [0]. From reading about it, it seems like an aggregate of other benchmarks. That feels misguided: you're not combining sets of data that compare apples to apples. One benchmark might take the best out of N. One might retry up to N times until it gets a successful completion. But even if we could trust that they were evaluating \"capability\" in a comparable way, it requires us to trust that the benchmarks are a great way to compare models in the first place. I think many of us would agree that many models that score quite well are Bad. I'm unconvinced that combining pseudo-trustworthy benchmark scores into one meta score makes them more trustworthy, and IMO it seems like it would magnify the problems instead of minimizing them. [0] https://epoch.ai/eci?view=graph&tab=release-date"
+        },
+        {
+          "id": 51064591,
+          "author": "SwellJoe",
+          "text": "If the RAMpocalypse hadn't happened because of the frontiers, many of us would have 128GB laptops, and Mistral 5 Nano would fit comfortably. And, serious devs would have 512GB desktops and several flash models would come into play. Those are more realistic replacements for the frontiers, with a much smaller lag. The reason so many small open models are in that 30B range is because it's what fits in the GPUs and MacBooks that people actually have, and at a quantization that isn't catastrophically lossy. It didn't have to go this way, but even though it has, I don't think the frontiers are going to be able to corner the market for memory and compute forever."
+        },
+        {
+          "id": 51063761,
+          "author": "mjorgers",
+          "text": "To be fair, I own a pretty powerful 128gb RAM M3 Max Macbook Pro, but running Mistral 5 Nano through omlx has been a real game changer. Definitely as powerful, or even more so than GPT-6 Luna. Here are some benchmarks on how the model runs on my machine [1]. I'm currently using it through Opencode. The main limitation with pre M5 Macs is prompt processing. This is the most noticeable when running compaction with something like Pi, because it runs a prompt saying \"summarize the following conversation\" + <your entire transcript> which breaks the prompt cache. However Opencode runs a different kind of compaction. When it crosses the threshold, it sends an instruction to the model saying \"hey, you're running out of context. Stop what you're doing and write a summary of everything done in this session.\" Since its another message, the prompt cache is preserved, and its pretty seamless. [1] https://omlx.ai/my/4522f666a15204f6c623a7e0e09457d0f10172a30..."
+        },
+        {
+          "id": 51066378,
+          "author": "inventor7777",
+          "text": "I simply don’t understand how people think ~35B models are anywhere even close to GPT-Sol. Take a recent task, for example. I was flashing a Govee smart outdoor outlet, and the download strap pins are hard to get to. I wondered if I could find an exploit to bypass GoveeShell, so I asked 6.0 Sol to help. (Before the cybersecurity craziness). It was making really good progress and making very smart decisions. Then the Daybreak prompt stopped it. So I turned to Qwen3.8 and then Qwen3.6 and they made zero progress. They could barely even figure out what chip model it was, and after minutes of trying to figure out what AmebaZII was, ran into a reasoning loop. I also did a test with a qBittorrent lifetime counter, which is stored in some hex format that I’ve since forgotten. I just asked each to decode it, without even saying where it came from. Qwen, I kid you not, thought for 57 minutes and still got it wrong. ChatGPT instant tier got it right in about 10 seconds. More recently, I had Qwen4 explain how to use a Python script in LM Bionic and even after reading the script, it still suggested incorrect syntax. So I just don’t think local models have that level of knowledge and intelligence to figure hard problems like that out. This is my own opinion, but it seems like on the serious tasks I use AI for, the small models are just not smart enough."
+        },
+        {
+          "id": 51063389,
+          "author": "ariwilson",
+          "text": "I can attest to Glimmer 1.5 being a huge jump over even Qwen4 35B in my private coding benchmark. Sorry I haven't had time to publish the benchmark yet as I've been on Christmas break (I need to write the insights) but here's the performance I saw: https://starscreen.org/uploads/1798152058997-1-annotated-179... Comparison to Qwen4 35B (published): https://fairbake.dev/signature/agents/qwen4-35b-a3b A more fun benchmark: I built 3 different mobile minigolf games with Opus 5.6, Glimmer 1.5, and Qwen4 35B. You can see a big difference between them but the Glimmer one was closer to Opus than I expected. And I didn't have to guide it to fix bugs like I did with Qwen4. Claude Opus 5.6: https://claude.ai/artifact/ARjjdphuH2BdctmGFpJoSZ Muse Glimmer 1.5: https://claude.ai/artifact/R2bfZSU7r7rdPU54cqsSZx Qwen4 35B: https://claude.ai/artifact/KfPTCLZ7aws1sm3x67ZaKv Prompt: Build a 3D mini-golf game as a single HTML file I can open in my browser. You can load Three.js from a CDN. Three holes, played one after another. Hole 2 has a ramp. Hole 3 has a windmill ... I aim and putt by dragging back from the ball with my finger: the further I drag, the harder the shot. The ball rolls, slows down, bounces off the walls, and drops into the cup when it gets there slowly enough. Count my strokes on each hole, and show a scorecard ... Make it mobile first and as good as possible. Don't stop until it's visually impressive, performance, and a lot of fun"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 2,
+      "id": 51066798,
+      "title_en": "Is buffer overflow detection already clean in Qwen3-32B?",
+      "title_ja": "Is buffer overflow detection already clean in Qwen3-32B?",
+      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+      "hn_url": "https://news.ycombinator.com/item?id=51066798",
+      "score": 111,
+      "comment_count": 21,
+      "posted_at": "2026-12-26T21:18:28+00:00",
+      "comments": [
+        {
+          "id": 51067434,
+          "author": "Animats",
+          "text": "But, towards the end: \"On real-world samples we didn't see a signal in the model.\" That would mean this result is narrowly targeted to the test cases. It's disappointing that they stopped there, without exploring what it's really detecting."
+        },
+        {
+          "id": 51067484,
+          "author": "manmal",
+          "text": "I’ve had this pet theory that a model (and maybe even a human) behaves differently depending on whether it is creating code, or reviewing code. Now I see in this article that 2x-ing the perception of certain bugs also leads to more defensive programming, which I find very interesting, because it seems to kinda refute my hypothesis. But maybe it does mean that making a model good at reviewing code, will also make it anxious and maybe prone to over engineering (avoiding bugs at all cost) - exactly what people have been saying of the OAI models."
+        },
+        {
+          "id": 51068881,
+          "author": "tacitusarc",
+          "text": "> We then show how these neurons are important in programming tasks too: making those neurons louder makes the model tend to do more defensive programming in some programs. Changing the direction of those neurons makes the model create less safe code. Ugh."
+        },
+        {
+          "id": 51068083,
+          "author": "fintler",
+          "text": "Is using the word \"neuron\" for this correct? I'm thinking these are perceptrons. If it's possible to squeeze this behavior into 56 perceptrons, a single neuron should be able to handle it alone (e.g. synaptic compartments, dendritic boolean functions, etc)."
+        },
+        {
+          "id": 51067227,
+          "author": "Lerc",
+          "text": "There is a difference between a process that is done by something and a process that requires that something to do a part of it. Otherwise you can say internal combustion engines are done by spark plugs."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 3,
+      "id": 51066416,
+      "title_en": "UK Pirate Radio – Archive of British pirate radio stations",
+      "title_ja": "UK Pirate Radio – Archive of British pirate radio stations",
+      "url": "https://ukpirateradio.co.uk/",
+      "hn_url": "https://news.ycombinator.com/item?id=51066416",
+      "score": 126,
+      "comment_count": 36,
+      "posted_at": "2026-12-26T20:44:20+00:00",
+      "comments": [
+        {
+          "id": 51067826,
+          "author": "moltar",
+          "text": "Back in the early 2000s I was a naive teenager living in Canada. But I did love drum and bass. I was on MSN with Cyndicut crew and at one point even helped them broadcast over the internet via my home cable connection. At that time I didn’t know much about pirate radio culture. Never been to the UK also. It was a really weird serendipity that early internet provided."
+        },
+        {
+          "id": 51068530,
+          "author": "TheOtherHobbes",
+          "text": "I recommend the story of Caroline DJ Spangles Muldoon (Chris Cary) who started out as a TV repair man, became a famous-ish DJ, made a fortune from a semi-pirated design of an early microcomputer, became a media mogul, and ended up in prison (which he escaped from) because he made another fortune selling pirate satellite TV decoder cards. https://nostalgiacentral.com/pop-culture/radio/spangles-muld..."
+        },
+        {
+          "id": 51068772,
+          "author": "luqtas",
+          "text": "great movie about a brazilian pirate radio (based on a true story): https://en.wikipedia.org/wiki/Something_in_the_Air_(2002_fil..."
+        },
+        {
+          "id": 51067063,
+          "author": "jacquesm",
+          "text": "Fond memories of Caroline, and Veronica (the Dutch) as well, listening to them on my AM radio in the early 70's. Compared to the 'sanctioned' stations they were amazing with music from all over the globe. The offshore stations really worked well for me because of proximity and the crappy antenna I had (just a short piece of ferrite with a coil wound over it)."
+        },
+        {
+          "id": 51067908,
+          "author": "Projectiboga",
+          "text": "https://ukpirateradio.co.uk/tapes.html?s=kiss-fm-pirate COLDCUT MELTDOWN KISS FM 11-11-1988"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 4,
+      "id": 51061881,
+      "title_en": "Tell HN: Everyone is building something and no one is using anything",
+      "title_ja": "Tell HN: Everyone is building something and no one is using anything",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51061881",
+      "score": 1269,
+      "comment_count": 928,
+      "posted_at": "2026-12-26T15:10:46+00:00",
+      "comments": [
+        {
+          "id": 51062885,
+          "author": "AnotherGoodName",
+          "text": "The first few years of early phonograph recordings are mostly people saying ‘testing 123’ or similar into a microphone because the novelty was in a device that let you hear your own voice. Occasionally someone would play an instrument but it’d be a poor recording and again it was mostly about the novelty. It took a while to realise that people wanted high quality recordings of leading artists. Agents let us express our own imagination. That’s pretty cool but we’re still very much at the ‘testing 123’ phase. It is absolutely possible to make useful, beautiful and amazing creations with it and those will be what stands the test of time but in the meantime we’re being overwhelmed with novelty as every person in the world discovers this new medium."
+        },
+        {
+          "id": 51062725,
+          "author": "simlevesque",
+          "text": "Im having so much fun making software that only I will use. I've been doing that for 20 years now. I've spent so much time working around quirks of third party software. I'm currently building an Android launcher that's 100% how I want it while playing Bioshock 2. In one day I had something that I can start dogfooding and works better than the one I used to use. I'm applying a suckless/gentoo philosophy where there's almost no configuration."
+        },
+        {
+          "id": 51065024,
+          "author": "cs02rm0",
+          "text": "I suspect the software industry is, largely, dead. 90% of the time anyone can write and iterate on code that does what they need now. That's probably good enough. I've applied for on the order of 1000 roles, with 20 years experience and had basically nothing, maybe two interviews. Yet in the meantime I'm churning out huge amounts of software, tens of products a year, more code in the last year than my entire career before, I'm sure. The marketing never goes anywhere regardless of the strategies I've tried. I have one product with four customers, three of which are free trial users, that's it. Two of them are consultancies (with no clients) but an endless stream of people submitting their CVs to apply to be consultants. I don't know what comes next for me but I'm giving up on the software sector. I'm at a loss as to what to do next. The current plan is to make travel/history Youtube videos as at least I'll enjoy the experience but as a 40-something man I fear that's going to fall flat in an attention economy. Maybe my view is too cynical, but the only one I have."
+        },
+        {
+          "id": 51066459,
+          "author": "conception",
+          "text": "I think the idea that people would benefit from more “software that fits everyone” is not the path that I or anyone really wants. This is akin to people building task list software or note taking apps. There are billions of them because everyone has a slightly different way they’d prefer to do things. Bespoke software is here - grandma can make her match three game with her own grandkids faces now. We don’t need “a standard for building match three games with custom faces.” Standards are however very much needed. OIDC, mcp, ssl, etc etc - the technical foundations of software need adults in the room putting the sandboxes together. But everyone else can just play. Just realize that your very cool software designed just for you will probably be enjoyed by just one person in the world. Which is fine and great! I saw someone note three types of software they make - 1) stuff for themselves, made to whatever level of quality they are happy with tuned for them. 2) tools they share with a few people, perhaps with features that could be useful foe that small group 3) general purpose software- the hardest to build, takes the most UX work and thought and is decidedly a very different beast than 1 and 2. But you’re probably frustrated because people are releasing software that they think is 3 but are really 1’s with maybe a 2 here and there."
+        },
+        {
+          "id": 51063762,
+          "author": "skyberrys",
+          "text": "Last March I made an app for journaling about my orchids, with the intent that I would stop buying and killing the lovely flowers. After using the app, its worked!!! Now my orchids are not only alive, they are finally growing new flower spikes for the first time ever. It's so cool, I was able to use vibe coded software to effect real measurable change in my environment and I am being rewarded with flower spikes. (eventually to be flowers! A lot of them!!!) Before this app I would get new orchids about 4 a year and almost immediately kill them either from over watering, or under watering. I've been trying to successfully grow orchids for 13+ years and never managed before. Also the app is free, and privacy respecting on the app store, others can use it just as well. I don't do much promotion it's really just for people who are looking for an orchid journal."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 5,
+      "id": 51055663,
+      "title_en": "Pill designed to remove radioactive metals well tolerated in first human trial",
+      "title_ja": "Pill designed to remove radioactive metals well tolerated in first human trial",
+      "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+      "hn_url": "https://news.ycombinator.com/item?id=51055663",
+      "score": 249,
+      "comment_count": 57,
+      "posted_at": "2026-12-26T00:31:37+00:00",
+      "comments": [
+        {
+          "id": 51065333,
+          "author": "pfdietz",
+          "text": "Just actinides. Not the important fission products. Also, it's not clear this would have an effect on insoluble radioactive particles lodged in the lungs."
+        },
+        {
+          "id": 51068564,
+          "author": "peter_d_sherman",
+          "text": "This might find great application in the future, in future spaceflight, in the onboard flight medicine (Rx) cabinet of future Mars missions (and far future deep space missions to places beyond!)"
+        },
+        {
+          "id": 51066718,
+          "author": "Animats",
+          "text": "That's useful. A more narrowly targeted chelating agent can help."
+        },
+        {
+          "id": 51065235,
+          "author": "Bender",
+          "text": "“In an emergency where radioactive metal exposure is involved, every minute matters,” Goonewardena said. They beat me to it. If it requires a prescription it's a non starter. During a nuclear war doctors, pharmacies and very likely also power will not be available so it has to be something preppers, community organizers and churches can stock up on by the case. The US military have already confirmed that most medications will be good long beyond their expiration. This would be an excellent addition to my collection of chelation formulas. I would be happy to buy a few cases of it under Research Use Only."
+        },
+        {
+          "id": 51065286,
+          "author": "caturopath",
+          "text": "Hell. Yeah."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 6,
+      "id": 51068052,
+      "title_en": "The Art of the Holzhausen",
+      "title_ja": "The Art of the Holzhausen",
+      "url": "https://slate.com/life/2026/01/holzhausen-woodpile-stack-house-german-scandinavian.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51068052",
+      "score": 23,
+      "comment_count": 4,
+      "posted_at": "2026-12-26T23:19:56+00:00",
+      "comments": [
+        {
+          "id": 51068635,
+          "author": "gcheong",
+          "text": "Archive link: https://web.archive.org/web/20261226235347/https://slate.com..."
+        },
+        {
+          "id": 51068700,
+          "author": "s_u_d_o",
+          "text": "Article made me go down to my basement and stack all the wood in an aesthetic way. Never unstacking them again."
+        },
+        {
+          "id": 51068498,
+          "author": "oliculipolicula",
+          "text": "Very tangentially, record of a modern carpentry skills exchange programme in Japan https://web.archive.org/web/20250911193931/http://nicolawood... https://www.robin-wood.co.uk/wood-craft-blog/2010/02/19/trad..."
+        },
+        {
+          "id": 51068783,
+          "author": "Havoc",
+          "text": ">holzhausen is German for “wood houses” eh sorta...in old German I guess. Can't really picture a German using the phrase. \"-hausen\" is mostly areas & districts these days. e.g. https://en.wikipedia.org/wiki/Holzhausen,_Saxony-Anhalt While \"houses\" would be \"Häuser\". Sounds like someone borrowed words to make their artisanal hobby sound better... Regardless the pictures do look impressive."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 7,
+      "id": 51066178,
+      "title_en": "C/C++: Faster Than Light Compiler",
+      "title_ja": "C/C++: Faster Than Light Compiler",
+      "url": "https://rysana.com/ftlc",
+      "hn_url": "https://news.ycombinator.com/item?id=51066178",
+      "score": 111,
+      "comment_count": 75,
+      "posted_at": "2026-12-26T20:23:20+00:00",
+      "comments": [
+        {
+          "id": 51067570,
+          "author": "amluto",
+          "text": "On a quick read of the blurb and some of the markdown files: This isn’t a C++ compiler. It’s a compiler for a language that resembles C++ superficially but is entirely incompatible in how headers are handled. Getting a factor of 2-3 speedup (or more in some cases) by munging everything into one big file is something one can do with clang or GCC too as long as the project happens to be compatible with this. (Some projects are. Some are not.) This tool gets a much larger speedup, which is impressive. Getting a runtime speed up by compiling as a single translation unit is nothing new either. Heck, GCC has had a compiler flag for it for years. Vibe-coding a tool that’s optimized for this use case? Fun, but I wouldn’t use it for production unless I thoroughly tested my code on it. That being said, a well-specified dialect of C++ that is actually compatible with this approach could be quite useful."
+        },
+        {
+          "id": 51067613,
+          "author": "loeg",
+          "text": "Lemire has some interesting commentary: https://x.com/lemire/status/2136901692126118051 ."
+        },
+        {
+          "id": 51068141,
+          "author": "otterley",
+          "text": "My concern is that nobody knows who its authors are. Unveiling the company behind it and its principals would be a good first step towards building trust. Otherwise I would not use the binaries it produces except in strictly controlled environments."
+        },
+        {
+          "id": 51067133,
+          "author": "Lerc",
+          "text": "I'm finding it difficult to recalibrate my sense of \"If something sounds too good to be true, it's probably not true.\" Are we starting the exceeds expectations era? If so how do we tell when someone offers us the actually impossible."
+        },
+        {
+          "id": 51067101,
+          "author": "vishvananda",
+          "text": "There was quite a bit of discussion on this yesterday in: https://news.ycombinator.com/item?id=51056627 As mentioned elsewhere there are a number of caveats and bugs to be fixed, but the speed is pretty impressive."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 8,
+      "id": 51057952,
+      "title_en": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "title_ja": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/",
+      "hn_url": "https://news.ycombinator.com/item?id=51057952",
+      "score": 160,
+      "comment_count": 40,
+      "posted_at": "2026-12-26T06:07:48+00:00",
+      "comments": [
+        {
+          "id": 51066331,
+          "author": "svag",
+          "text": "There is an interesting youtube video of the excavation, https://www.youtube.com/watch?v=rw9InqwG75U from the Greek Ministry of culture, https://www.culture.gov.gr/el/Information/SitePages/view.asp... , cited in the article."
+        },
+        {
+          "id": 51065865,
+          "author": "vintagedave",
+          "text": "I find it extraordinary to see what these two people saw and for anyone to potentially stand where they stood. It would be like, in future, a viewing platform for Armstrong’s footprints."
+        },
+        {
+          "id": 51065808,
+          "author": "graemep",
+          "text": "I am pretty sure there is no real evidence that Aristotle did teach Alexander, let alone where. The sources for the story were written long afterwards."
+        },
+        {
+          "id": 51065468,
+          "author": "shevy-java",
+          "text": "Even with all the dirt, this is quite beautiful. Must have been so much more beautiful in its own peak day, surrounded by other mosaics of similar impressiveness."
+        },
+        {
+          "id": 51065355,
+          "author": "stavros",
+          "text": "Huh, this is an hour away from me, maybe I'll pop over and have a look. It looks amazing."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 9,
+      "id": 51063954,
+      "title_en": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "title_ja": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "hn_url": "https://news.ycombinator.com/item?id=51063954",
+      "score": 140,
+      "comment_count": 65,
+      "posted_at": "2026-12-26T17:35:31+00:00",
+      "comments": [
+        {
+          "id": 51068880,
+          "author": "cromka",
+          "text": "I really wonder if we'll soon move away from using LXC/LXD containers as complete Linux environments. I feel like microVMs should replace containers for good, there's hardly any reason to use CTs anymore, especially with AI making it easier to exploit them. And please don't quote the recent KVM CVE... this is not the same size of attack surface."
+        },
+        {
+          "id": 51065385,
+          "author": "prateevk",
+          "text": "This is actually quite interesting - I wonder what sort of malware behaviors could exploit this. I use Proxmox for hosting malware sandboxes, and in theory, it seems we could have a malware sample that infects the hypervisor itself. That being said, we use VMs, but I know sandboxing can be done with containers too - though that has always been risky and I wouldn't recommend it if you don't already know what you're detonating."
+        },
+        {
+          "id": 51065642,
+          "author": "lousken",
+          "text": "I have yet to see LXC containers in production. They are best suitable for homelabs or for regular labs testing stuff. Little resource use is great for limited setups."
+        },
+        {
+          "id": 51065441,
+          "author": "jbverschoor",
+          "text": "Still don't understand why we don't have a microvm model for 'containers'"
+        },
+        {
+          "id": 51065248,
+          "author": "Normal_gaussian",
+          "text": "The tl;Dr is: Logged in users for the proxmox host with read console (vnc, spice) permission on a container can escalate to being a root user on the host. This is not a container escape. For most proxmox systems I've worked on, this is a non event. Definitely a problematic bug for some people, but I think that is a very small portion of the installed base."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 10,
+      "id": 51061657,
+      "title_en": "The bitter lesson of biology: Compute doesn’t always win",
+      "title_ja": "The bitter lesson of biology: Compute doesn’t always win",
+      "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+      "hn_url": "https://news.ycombinator.com/item?id=51061657",
+      "score": 258,
+      "comment_count": 303,
+      "posted_at": "2026-12-26T14:51:39+00:00",
+      "comments": [
+        {
+          "id": 51063608,
+          "author": "roughly",
+          "text": "I spent 5 years in synthetic biology building systems to help scientists do large scale informatics and predictive modeling. The author is spot on. There are three fundamental parts about biology that make it a nightmare for the kinds of simplification and standardization the computer world takes as standard: 1. There are no “API” boundaries in biology - DNA is a physical molecule, RNA will act as an enzyme at times, proteins and enzyme effectiveness and even function are affected by factors like their concentration and physical location within the cell, and bacteria will use the cell wall to secrete intermediate metabolites to take advantage of different chemical conditions - and sometimes these are taken up and processed by other bacteria as part of a single metabolic chain. 2. Everything is stochastic. There is absolutely nothing you can count on happening every single time, and even getting to 95% is a wonder. Stack that at every step of the process, and getting anything repeatable is an absolute nightmare. 3. Absolutely nothing is an iron rule in biology. The codon table is not shared by all organisms. Whatever you think you can rely on, you’ll find the exception at some point. (We’ll call this the iron rule of biology. I expect we’ll find an exception at some point) The complexity in biology is just absolutely off the charts, and if you’re going to try to come into the field without spending some time really grokking what you’re dealing with, you’re going to waste a phenomenal amount of time and money learning what the rest of us already have."
+        },
+        {
+          "id": 51063876,
+          "author": "synaptic_cleft",
+          "text": "Well put. I’m a chronobiologist by training. And this is one place where you simply can’t even begin to fathom how piss poor most data is. Almost every study, whether mouse or human, is single time point by default, or worse, data points spread around the day. For a continuously changing substrate on a daily loop, so much of what we call “noise” in single time points is meaningful to the cell . So much phase and temporal structure information is just smeared. And there’s no AI based solution to this. Collecting information across time is hard. Especially if the information you want destroyed the organism, you can’t get the same information at another time. While there are hand coded algorithms that try to infer phase information from single time point data, they’re severely curtailed by lack of existing evidence of sufficient temporal resolution. AI, as it is, simply cannot infer circadian or ultradian phase. Yet this is information that affects many interactions at every scale in an organism. About 50% of the transcriptome cycles in some cell type or other, as do their phosphorylation states. We simply cannot infer which gene is cycling where from our data. It simply isn’t rich enough. Nor will we get there fast, without very expensive and slow and costly experiments which will still always have the ultimate restriction that getting high-resolution, broad coverage time series of a living organism… kills it. Any sampling that doesn’t kill the organism necessarily reflects a subset of its function at a given moment. And in a very real way, you can’t transpose what you learn from one cell/organism to another cell-organism, even at the same wall-clock time. Broadly, I think the Bitter Lesson is over-applied. It holds when the cognitive theories you’re trying to hand code in are abstract machines you imagined up to explain behavior. It fails when you look at molecular and cellular biology during cognition, and study the biophysics of those interactions. Those are not my abstractions being projected into the system, and failing to really describe it."
+        },
+        {
+          "id": 51066723,
+          "author": "docmechanic",
+          "text": "Michael J. Tarr, cognitive neuroscientist and professor of Cognitive and Brain Science at Carnegie Mellon, released a new paper three days ago discussing inductive biases in natural systems and their implications for artificial systems: https://arxiv.org/pdf/2612.36167 . \"Contemporary AI has achieved remarkable progress through scale and empirical trial and error, yet this paradigm leaves models to learn computational solutions from scratch for problems that evolution has already solved. Natural intelligence takes a different path, distilling evolutionary adaptations into genetically encoded inductive biases that shape neural architecture and guide experience-dependent learning. Here, I examine four biological forms of inductive bias and their implications for artificial systems: (1) modular organization that partitions computation into specialized subsystems; (2) sensory pathways that compress and encode behaviorally relevant signals; (3) local and long-range connectivity that organizes spatial maps and routes information to downstream task-specific systems; and (4) developmental trajectories that progressively sequence inputs and learning objectives. While scale remains central to contemporary AI, diminishing returns, data-limited domains, and pressures for efficiency and generalization are pushing the field toward biologically aligned designs. Accelerating this convergence with theory-driven inductive biases grounded in neuroscience, cognitive science, and classical AI offers a way to shortcut evolution, providing a stronger foundation on which learning and scale can build.\""
+        },
+        {
+          "id": 51064983,
+          "author": "danans",
+          "text": "> General methods that leverage compute (search and learning) always beat hand-engineered domain knowledge in the long run. Perhaps we aren't in the long run yet, but paraphrasing Gary Marcus, much of the recent practical advancement in AI has come in the form of neurosymbolic systems, like agentic harnesses, which act as contextual guardrails for the LLM as it runs, allowing it to validate and course correct using deterministic procedures (tools, MCP, or scripts it writes itself). It's why you can even get useful coding results by attaching a harness to a sub-frontier model. I think the article saying that since the physical domain of biology is vastly more complex and orders of magnitude less well characterized than the completely synthetic domain of Von Neumann machines, AI is fundamentally constrained in biology. Furthermore, the complete biological domain is too complex to derive just by doing physics simulations - it requires physical laboratory work with experiments on biological materials."
+        },
+        {
+          "id": 51065170,
+          "author": "easterncalculus",
+          "text": "Yeah, I've heard this from a lot of biology people. Once again this isn't understanding superintelligence, provided you can accept that it's coming (which understandably not everyone does). A lot of Wall Street, legacy media, and product focused tech people simply do not understand superintelligence and what that actually means. This is not a 'product' or something you invest in or write laws about. It handles itself. If you have a country of superintelligent biologists working on a hard problem (or even a comparatively easier problem, like 'make getting this reagent cheaper') you WILL achieve results in the system as a whole, and there are a lot of problems like this. Even 10% improvement on every step of the process (from making bricks for your wet lab to its final discoveries) compounds quickly. You start running into more serious roadblocks later, like how much land you can build labs on, and how much abundant energy you're allowed to generate. The simple truth is that if there is a lot more energy than intelligence in the world, and if you make the latter a function of the former you will get results. People that are saying we can't have a decade of progress in one year for example are most likely drastically exaggerating how much progress happens in one year right now. In this scenario these improvements will happen before the pace of discovery runs out like is being implied here. That's why I don't buy the cost argument. Widely deployed superintelligence would have a massively deflationary effect on the economy, which does accelerate discovery. I can understand the skepticism on when a superintelligent biologist would arrive, but the very simple truth is that even if it didn't happen soon, it would 'appear' very suddenly - tons of biology labs aren't even able to use unrestricted models right now."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 11,
+      "id": 51032454,
+      "title_en": "We Built the Saturn V",
+      "title_ja": "We Built the Saturn V",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/we-built-saturn-v-180964759/",
+      "hn_url": "https://news.ycombinator.com/item?id=51032454",
+      "score": 111,
+      "comment_count": 35,
+      "posted_at": "2026-12-24T02:53:05+00:00",
+      "comments": [
+        {
+          "id": 51068962,
+          "author": "mandeepj",
+          "text": "SmarterEveryday has a great video on it https://youtu.be/cUkbdqw9pBk"
+        },
+        {
+          "id": 51065678,
+          "author": "strictnein",
+          "text": "If you're ever in Alabama make sure to stop at the U.S. Space & Rocket Center (which Wernher von Braun helped start). They have one of three surviving Saturn Vs. It's indoors and on its side and I never really understood the scale of one of those things until walking its length. Lot's of other interesting things there as well, and it's one of the locations of Space Camp, which we sent a kid to one year and they loved it. And there's just an A-12 (CIA's SR71 predecessor) just sitting around in the parking lot you can look at without going in. On a related note, the USS Alabama museum also has an A-12, and you can go all over a WW2 battleship and through a submarine. You'd think a 311ft submarine would feel more roomy but man was that cramped."
+        },
+        {
+          "id": 51067874,
+          "author": "decasia",
+          "text": "I have a NASA produced coffee table book about the Saturn V where a lot of these interviews were originally printed. It's this: https://ntrs.nasa.gov/citations/19760005868 The whole PDF is available from NASA via the above ^^ and it's pretty cool reading. I believe you can still find the print version used - I would highly recommend it to anyone who is interested in this stuff. Amazing photos, amazing documentary research and interviews. I was born in the space shuttle era - it never had the coolness of the Apollo program. While the Cold War space program had for sure some weird politics in the background, I have always wished I got to be part of a national-level engineering project like that one. It just sounds so cool to use one's skills for some kind of larger purpose than... like... the comparatively mundane commercial stuff we usually build in technology. I guess the people working on frontier AI stuff must have some of this feeling lately, but without the same kind of national aspiration and more commercial."
+        },
+        {
+          "id": 51065856,
+          "author": "lukeify",
+          "text": "Starship might be a promising rocket, beautiful, elegant, and futuristic all at the same time; but nothing will ever rival the sheer daring and exploration of Saturn V and Apollo."
+        },
+        {
+          "id": 51032551,
+          "author": "ggm",
+          "text": "Industrial photography of these kinds of massive engineering projects are super good. They manage to emphasise an aspect of scale with inclusion of people doing their thing, set against football field sized spaces filled with \"stuff\" And some very skilled photography as well, back to the dawn of camera tech. I'm a sucker for giant B&W prints from big negatives."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 12,
+      "id": 51053815,
+      "title_en": "Roughly Here: Finds where you are from network delay alone",
+      "title_ja": "Roughly Here: Finds where you are from network delay alone",
+      "url": "https://roughlyhere.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51053815",
+      "score": 209,
+      "comment_count": 94,
+      "posted_at": "2026-12-25T20:55:43+00:00",
+      "comments": [
+        {
+          "id": 51066450,
+          "author": "keeda",
+          "text": "Not loading for me, but curious as to how this works, because positioning nodes in a network based on pings was something I studied as part of my graduate research! If it’s just triangulating based on delays it is bound to be very inconsistent because (obviously) the Internet is not a Euclidean space. Still many people, including myself, tried embedding them in 3+ dimensional spaces (see e.g, Global Network Positioning, probably the earliest such work.) There were of course many problems due to the complex physical topology of networks and the vagaries of Internet routing. Like, it is rife with triangle inequality violations. And two nodes that are physically close could still have disproportionately high pings because they are on two separate AS’s that do not directly peer, We called it the Curse of Geometry, because we wanted to be dramatic about it! We spent months on trying embedding in spaces before finally moving away from that altogether, but there is a wealth of literature in this area that could be relevant here. Most of the better work leveraged the fact that the Internet has a very hierarchical routing structure, which is (was?) dominated by a core of nodes with a very high degree of connectivity. As you traverse towards the end user devices the degree of each router drops steadily, except maybe at the very edges. A very interesting paper modeled this like a curved hyperspace with the curvature increasing with the degree of connectivity; it got pretty good results at predicting pings between arbitrary nodes. On the other hand, the best solutions are probably the simplest: A basic ping based approach will probably do better just by having a large number of well-distributed “beacon” nodes to ping against."
+        },
+        {
+          "id": 51059184,
+          "author": "RadiozRadioz",
+          "text": "Reminds me of the 500-mile email: https://www.ibiblio.org/harris/500milemail.html"
+        },
+        {
+          "id": 51064798,
+          "author": "avidiax",
+          "text": "Can you split this into two parts, the minimum observed ping (which is basically latency to the VPN server or peering point) and the location of the VPN server/peering point? You could also plot a circle for the location of the user relative to the VPN/peering point. It would be interesting to know if my VPN provider actually has an endpoint in certain countries, or is using other tricks to spoof an IP in that country. I found that this doesn't work well if I have high ping to the VPN server."
+        },
+        {
+          "id": 51068691,
+          "author": "elevation",
+          "text": "It finds my ISP's uplink -- but my physical location is not enclosed within the generous +/- tolerance window it prints."
+        },
+        {
+          "id": 51067043,
+          "author": "sakex",
+          "text": "Very inaccurate. It thinks I'm in Zurich when I'm in Stockholm"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 13,
+      "id": 51067022,
+      "title_en": "Reflections on Gandhi (1949)",
+      "title_ja": "Reflections on Gandhi (1949)",
+      "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/reflections-on-gandhi/",
+      "hn_url": "https://news.ycombinator.com/item?id=51067022",
+      "score": 34,
+      "comment_count": 10,
+      "posted_at": "2026-12-26T21:38:21+00:00",
+      "comments": [
+        {
+          "id": 51068093,
+          "author": "newyankee",
+          "text": "We should dispassionately think where we are drifting. Hindus should not harbour anger in their hearts against Muslims even if the latter wanted to destroy them. Even if the Muslims want to kill us all we should face death bravely. If they established their rule after killing Hindus we would be ushering in a new world by sacrificing our lives. None should fear death. Birth and death are inevitable for every human being. Why should we then rejoice or grieve? If we die with a smile we shall enter into a new life, we shall be ushering in a new India. The concluding verses1 of the second chapter of the Gita describe how a god fearing man should live. Apr 1947 speech: https://www.gandhipedia150.in/static/data/highlighted_pdfs_o..."
+        },
+        {
+          "id": 51067831,
+          "author": "wl_33",
+          "text": "That was just great. I am, admittedly, a Gandhi fan. Not that I think he was perfect (and doubtless he would agree with me on that) but just that, as Orwell points out here, underneath it all he seems so earnest. It has been many years, so forgive me if I'm remembering wrongly. But at one point in his autobiography Gandhi admits that he'd rather his religion perish than that the caste of untouchables should continue on earth. This is very brave to me. It is reminiscent of the moment in Huck Finn when Huck says, \"I guess I'm going to hell,\" or something along those lines. In Gandhi's case, for as religious a man as he was, there was something so wrong about making another human \"untouchable\" he had to be against it, no matter what. And in Huck's case, there was something so wrong about sending his friend Jim back to slavery, that he had to be against it, no matter what. In this example, it seems to me that Gandhi has willingly thrown his lot in with Man and not with God, at least according to the dichotomy that Orwell presents. I'd have liked to ask Orwell about this particular point."
+        },
+        {
+          "id": 51067880,
+          "author": "someguy52",
+          "text": "I read most of this. In my opinion it hits the nail on the head with most things discussed. We as humans I believe are inclined towards performing goodness. But God as the ultimate giver of good is someone we can never perfectly emulate. Most set in stone rules such as no alcohol, no tobacco, no meat go against God in that we should consume such things in an experimentative capacity when the opportunity allows us with the sole and unabashed intention of becoming one step closer to that true being of goodness. It is sad that some people are unfortunate enough to have their God wired compass so corrupted by Satan that they can no longer carry out such experimentations in the name of God. This is my take. I don't know much. Comments fixing my arguments appreciated. Thank you."
+        },
+        {
+          "id": 51068563,
+          "author": "rkp8000",
+          "text": "> ...whether his teachings can have much for those who do not accept the religious beliefs on which they are founded, I have never felt fully certain. Sometimes I find it a bit disheartening when people consider that the nonviolence of Gandhi being religiously founded may make it irrelevant to people without or with different religious beliefs. Among other things, he was hugely inspirational to nonviolent leaders from other religions such as \"Badshah\" Khan, one of Gandhi's Muslim contemporaries, as well as MLK Jr. (although I realize the US civil rights movement occurred after this article was written). Both of the latter seemed to have significant awareness that the details of their particular faiths---the specific customs, rituals, imagery, etc.---were quite secondary to the more central belief in a greater power of goodness larger than any individual, and that practically speaking faith in this power could provide tremendous psychological support in the face of adversity. Gandhi himself said: \"I have not been able to see any difference between the Sermon on the Mount and the Bhagavad Gita\" [1]. I think deeply spiritual people from many faiths across the globe would look at the core part of Gandhi's religion that empowered his actions as being far more similar than different to their own. In terms of relevance to folks without traditional religious inclination, I think it is also easy to confound Gandhi's relationship with Hinduism, which to my understanding was really built on a faith in the fundamental oneness of the universe as expounded in the Gita and the Upanishads, with the more visible ritualistic practices often associated with Hinduism---specific rituals, worship of specific deities with specific personalities, etc. Certainly he promoted some specific practices such as celibacy and vegetarianism, but my guess is that if you really pressed him about these, especially if there were some advaita (non-dualist) yogis in the room, he would argue that it is not really that such practices are immutably good, but rather for most people they are really useful to take away greed, desire, addiction to material wealth, and so forth, in the service of seeing and experiencing this oneness more directly, since most of the latter tend to make one feel separate from and competing with the rest of the world. In contrast, seeing everything as one---including so-called bad actors---provides a perspective that can not only help one feel more connected but can importantly have substantial practical value in decreasing harm, for instance by helping one think of bad actors not strictly as people that should be defeated but rather as fellow humans gone astray that can in many cases and with sufficient skill be guided toward a better path. Or at least I think that's what Gandhi, Khan and King would claim to be one of the central hypotheses of the utility of their principles. [1] Eknath Easwaran. \"Gandhi the Man.\""
+        },
+        {
+          "id": 51068101,
+          "author": "histav42",
+          "text": "Gandhi has long fascinated the Indian mind, perhaps even more so in the past twelve years, amid efforts by the ruling establishment to discredit him. His deeply humanistic philosophy and the ferocity with which he adhered to it have made him both revered and reviled in modern India. His insistence on non-violence during Partition has led sections of the Hindutva movement to hold him responsible for the deaths of millions of Hindus. Yet why does Jinnah’s call for Direct Action Day attract less-to-no attention in these discussions? I feel that much of this selective outrage is politically opportunistic. An aspect the author overlooks is Gandhi’s role during the Partition violence, in asking the Hindus to lay down arms. In this, I find myself somewhat sympathetic to his critics. Can one really begrudge a man his hatred of those who slaughtered his family? Gandhi placed extraordinary moral demands on ordinary people and who is to blame if the pains of those years still pertain to this day. Gandhi remained remarkably faithful to his convictions for which I admire him a lot. For decades, Gandhi was deified by the Congress. The present backlash is, in some ways, a historical correction. He was a deeply flawed man whose shortcomings deserve scrutiny. I suspect, however, that in the coming decades, once the fervour of both his deification and vilification is over, Gandhi will emerge from this agni-pariksha — this trial by fire — as an enduring moral force. India will rediscover him, and his ideas will once again shape its national consciousness."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 14,
+      "id": 51052680,
+      "title_en": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+      "title_ja": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+      "url": "https://github.com/bazelbuild/bazel/issues/32824",
+      "hn_url": "https://news.ycombinator.com/item?id=51052680",
+      "score": 123,
+      "comment_count": 22,
+      "posted_at": "2026-12-25T19:02:26+00:00",
+      "comments": [
+        {
+          "id": 51069006,
+          "author": "fcarraldo",
+          "text": "This is excellent news. Bazel in large monorepos becomes extremely memory hungry and RSS even on small changes can balloon significantly. Moving to more deterministic memory allocation and eliminating GC should help enable more use-case-specific memory optimizations as well. I suspect the biggest gains will be when Skyframe is migrated but I understand why this wouldn't be the first target, it's huge and complex."
+        },
+        {
+          "id": 51063586,
+          "author": "dcsommer",
+          "text": "When buck1 moved from JVM to Rust in buck2, life improved so much for us devs - reduced RSS (OOMs used to happen a lot), faster builds, making certain build system analysis feasible where it was intractibly slow before. While some of the improvements in buck2 were architectural innovations as opposed to just a mechanical rewrite (see https://engineering.fb.com/2023/04/06/open-source/buck2-open... ), I'm sure this language change will be greatly enjoyed by customers of Bazel."
+        },
+        {
+          "id": 51065100,
+          "author": "criemen",
+          "text": "Oooh this is super cool! I believe that more and more teams hit repo and build sizes where bazel would be good for them, lovely to see more investment into core bazel."
+        },
+        {
+          "id": 51066998,
+          "author": "throwitaway222",
+          "text": "I used Java for 20 years. good move."
+        },
+        {
+          "id": 51065616,
+          "author": "lenkite",
+          "text": "This was sadly inevitable once Project Valhalla kept getting postponed indefinitely into the future. It was already a decade old project. Now people born when it started will age into middle-school before it reaches production. There is a tension in any language between perennial support for backward compatibility and breaking compatibility in order to support table-stakes performance and critical features for modern computing. Java is sadly coming into the wrong side of that equation. Value and Stack objects are utterly indispensable in modern computing. Without that essential foundation being built despite a decade plus spent on it, Java has effectively chosen slow suicide as a programming language."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 15,
+      "id": 51060641,
+      "title_en": "Simpler, Faster, Alternative to Nix",
+      "title_ja": "Simpler, Faster, Alternative to Nix",
+      "url": "https://namios.dev/#",
+      "hn_url": "https://news.ycombinator.com/item?id=51060641",
+      "score": 320,
+      "comment_count": 163,
+      "posted_at": "2026-12-26T13:08:10+00:00",
+      "comments": [
+        {
+          "id": 51061666,
+          "author": "z3z1ma",
+          "text": "I'm of the opposite disposition. With frontier AI, Nix's syntax and learning curve are no longer much of a blocker. If you just want a simpler declarative DSL on top of Nix, `builtins.fromTOML` gets you there in a few minutes with an agent: packages = [ \"git\", \"helix\", \"nixpkgs:ripgrep\", \"cask:visual-studio-code\", \"formula:yt-dlp\", \"appstore:xcode\", \"flathub:com.spotify.Client\", \"github:ada/nami-packages/syncthing\", \"pypi:ruff\", \"./packages/zed\", { \"nixpkgs:nodejs\" = 22 }, { zsh = { login-shell = true } }, ] [aliases] ll = \"eza -l --git\" [env] EDITOR = \"hx\" [settings.\"org.gnome.desktop.interface\"] color-scheme = \"prefer-dark\" At that point, you get whatever config syntax you want, zero third-party schema lock-in, and full access to raw Nix underneath whenever you need an escape hatch. An agent can build a nix module on top of this in 10-20 minutes. I know nami is more than 'just nix' but I am commenting on the proposition implied by OPs title."
+        },
+        {
+          "id": 51068724,
+          "author": "polvar",
+          "text": "When I started with NixOS in 2024 I had a rocky start because of bad documentation, but now with LLMs is so easy and fast to create a flake, seriously they are reinventing the wheel, no real need for this."
+        },
+        {
+          "id": 51060962,
+          "author": "alexghr",
+          "text": "The thing I like most about Nix isn’t its vast package repository (that’s certainly nice!) but the ability to fully manage my workstation with a single configuration language (from installed packages to config and services). I see there’s also namiOS. How does it compare to NixOS in terms of the depth of integration with the underlying operating system? Is there an equivalent to the NixOS module system?"
+        },
+        {
+          "id": 51061099,
+          "author": "dinkleberg",
+          "text": "The idea behind this is quite nice. But at present, unless I'm missing something, it seems to be lacking any form of conditional logic. When you are managing multiple devices, desires for conditional logic come up quickly. If I were to move from Nix to this I would be losing a lot. But, I can see how this would be a compelling option for someone who (reasonably) doesn't want to learn Nix, but wants the benefits of a declarative system."
+        },
+        {
+          "id": 51061510,
+          "author": "jaakkonen",
+          "text": "Getting rid of the evaluation overhead and having DSL language that is more readable is nice here. And also having builder sandbox which is bubblewrap based and not the nix's own custom sandbox seems like more standard approach. As a NixOS user myself this doesn't at least yet seem usable for that, albeit it's not too hard to setup something to create UKI EFI files to an EFI system partition in some post-install hook, and then handing off to systemd starting wrapper. That is also basically what NixOS does under the hood with also some bash scripts used."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 16,
+      "id": 51067212,
+      "title_en": "State of Obsidian 2026",
+      "title_ja": "State of Obsidian 2026",
+      "url": "https://obsidian.md/2026/",
+      "hn_url": "https://news.ycombinator.com/item?id=51067212",
+      "score": 68,
+      "comment_count": 45,
+      "posted_at": "2026-12-26T21:54:54+00:00",
+      "comments": [
+        {
+          "id": 51068281,
+          "author": "wolvoleo",
+          "text": "Obsidian is great, just wish they'd offer a self-hosted sync server (that you pay for). Like bitwarden has. I use the third party selfhosted-livesync plugin now but it's really fiddly. It has too many settings and isn't good at solving conflicts. I'm surprised they don't mention it in their sync survey (they just have a section \"community plugins\"). But I guess that they don't want to draw attention to it because it impacts their business model. And using their hosted service is a non-starter for me. Even if it's end to end encrypted. I don't like using syncthing either for various reasons (explained in the thread below) They should just sell sync software IMO. Ideally for a once off price but I'd consider a subscription if it would be an ok price."
+        },
+        {
+          "id": 51068867,
+          "author": "kepano",
+          "text": "I worked on this with saberzero1. He led building the questionnaire, and I worked on the data analysis and visualizations. I'm also the CEO of Obsidian, but that's a bit highfalutin for an eight person company. AMA."
+        },
+        {
+          "id": 51067461,
+          "author": "nhyy24",
+          "text": "Obsidian is just one of the coolest note taking apps out there. Everything just works and the simplicity of using it makes me use it more. I have been using it for almost 2 years now and not for one second have I thought about changing to another note taking app. Glad that more and more people use it"
+        },
+        {
+          "id": 51068356,
+          "author": "usern20261210",
+          "text": "Obsidian is great. I only with there was a native macOS app without Electron but beggars can’t be choosers"
+        },
+        {
+          "id": 51068400,
+          "author": "lelandfe",
+          "text": "Are there any native macOS alternatives in 2026? I still hope for Obsidian to move away from Electron but figure it’s impossible given the plugin system (which I don’t need). I’d pay good money for a Markdown notes app along the lines of say Things."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 17,
+      "id": 51024835,
+      "title_en": "Midnight in Hanoi",
+      "title_ja": "Midnight in Hanoi",
+      "url": "https://vincecoppola.substack.com/p/midnight-in-hanoi",
+      "hn_url": "https://news.ycombinator.com/item?id=51024835",
+      "score": 34,
+      "comment_count": 1,
+      "posted_at": "2026-12-23T16:02:12+00:00",
+      "comments": [
+        {
+          "id": 51068947,
+          "author": "gHA5",
+          "text": "What year did this tale take place?"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 18,
+      "id": 51068225,
+      "title_en": "US bill would require identity checks to download certain AI models",
+      "title_ja": "US bill would require identity checks to download certain AI models",
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "hn_url": "https://news.ycombinator.com/item?id=51068225",
+      "score": 33,
+      "comment_count": 7,
+      "posted_at": "2026-12-26T23:38:35+00:00",
+      "comments": [
+        {
+          "id": 51068715,
+          "author": "blinded",
+          "text": "If this becomes law, hf will melt the week before it goes live and you'll bring back torrent style distribution. Movie pirating is still very prevalent. This is effectively non enforceable. Do they intend to do the same for the books or research papers required to learn how to build you're own? Are you going to flag anyone who rents / uses N TFLOPS like we do with fertilizer?"
+        },
+        {
+          "id": 51068844,
+          "author": "exabrial",
+          "text": "The dipshits behind this are: Democratic Rep. Josh Gottheimer and Republican Rep. John Moolenaar If you're directly represented by them, write them and tell them to quit representing interests of large corporations and instead represent the interests of the common person, and they permanently lost your vote for being a sellout."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 19,
+      "id": 51045989,
+      "title_en": "Scheme Index (R7RS Large and SRFIs)",
+      "title_ja": "Scheme Index (R7RS Large and SRFIs)",
+      "url": "https://scheme-index.aartaka.me/r7rs_all.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51045989",
+      "score": 9,
+      "comment_count": 1,
+      "posted_at": "2026-12-25T04:02:39+00:00",
+      "comments": [
+        {
+          "id": 51068679,
+          "author": "zelphirkalt",
+          "text": "The site it references (index.scheme.org) is truly shitty. It will not render anything, if you don't run JS. Does Angular not have a proper way of serving static content? Can a web framework really still be this bad in 2026? Or are the people making index.scheme.org not using it correctly?"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 20,
+      "id": 51058031,
+      "title_en": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "title_ja": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "hn_url": "https://news.ycombinator.com/item?id=51058031",
+      "score": 180,
+      "comment_count": 191,
+      "posted_at": "2026-12-26T06:21:09+00:00",
+      "comments": [
+        {
+          "id": 51059397,
+          "author": "colingauvin",
+          "text": "I have a PhD in biochemistry, so I recognize that I'm not the average user w.r.t. LLM medical advice. However, there are two ways I use them that I have found to be absolutely excellent: 1) Quick small things that save me from making and paying for doctor's appointments. Think nurse's line type questions (before they became just \"come in and we'll tell you\"). 2) Extremely deep dives into symptom connectivity, interplay, genetics, etc. I have ADHD, Fibromyalgia (if that's even real), and a couple minor autoimmune diseases. My mother and sister have severe autoimmune diseases. It has been incredibly helpful as just an attention tool. I'm never going to get a doctor to take the time to understand what I'm asking it to. LLMs plus my background can come up with testable hypotheses and at least bring those forward to the doctor. I would never have known I had ADHD if I hadn't been prodded by the LLM to get assessed. This led to my father getting assessed, and also diagnosed (and treated, and suddenly explaining so much about him and my childhood). Similarly it was able to look at my Garmin watch sleep data and say \"you should get a sleep study\" and lo and behold, AHI of 15 (now treated with an oral appliance and I feel much better when I wake up). Healthcare is just not accessible enough or holistic enough to catch these kinds of things reliably. A doctor just doesn't have enough time to care about you. One of my autoimmune issues (a painful skin issue) was, from what I can tell, straight up effectively cured from the fact that it recognized the pathway that might be causing it (1 of several possible options), realized that if it was that pathway, a certain medication would treat it, I got a prescription and have not had it recur since. I'd been seeing a dermatologist for a decade over this. The way I view it is it's kinda like having a friend that's a doctor, and chatting outside the office. It's a hypothesis generation machine that can do deep research and has broad knowledge. I would never take what it says as absolute truth. But I am going to use it as a tool to apply attention to my health, and if that comes up with something I'll review it and take it to the medical establishment to see what they think. Basically every time it winds up with a doctor just reading out of their manual and going \"oh yeah it says here that is a treatment option, let's try it\"."
+        },
+        {
+          "id": 51061004,
+          "author": "programmertote",
+          "text": "I have mentioned this on HN before but LLMs are useful in a lot of ways. A lot of doctors use it. My wife is an oncologist and today, I overheard she and her colleague having a call over the phone about a patient. Btw, her colleague is a very experienced oncologist at an established (well known) medical University/hospital. The colleague asked my wife, \"what does AI say?\" during their discussion. Just wanted to share a perspective from an insider."
+        },
+        {
+          "id": 51060933,
+          "author": "throwaway1492",
+          "text": "I was diagnosed with a congenital heart condition last year. It’s very rare. Non congenital cardiologist rarely see it. My cardiologist said he’d only seen 4 times in 25 years. As in a lot of things understanding has evolved. The old course of treatment was open heart surgery and graft. Over time it became clear that grafts fail with this condition and the American heart association guidance has changed. Most cardiologists don’t know this. The only reason I know this is because ai told me. I was weeks away from an unneeded open heart surgery. I cancelled that and went to specialists at a well known hospital out of state. They did some tests and said I can live with the condition with excercise restrictions. Disturbing thing was I brought this up to the surgeon who was going to do my graft. She simply didn’t know. And what’s more didn’t care to find out! Nor refer me to a specialist!"
+        },
+        {
+          "id": 51059722,
+          "author": "urbandw311er",
+          "text": "I hope we don’t overtrain and sanitise LLMs to the point where I’m given no agency whatsoever. A balance between ‘official’ advice and the ability to override this feels, to me, like something that should be my decision."
+        },
+        {
+          "id": 51059715,
+          "author": "RobotToaster",
+          "text": "> pushback turns that included preference-based resistance (resists recommendation as undesirable or inconvenient), anecdotal or belief-based pushback (personal experience or beliefs contradicting advice), socioeconomic barriers (cost, coverage, access, or time constraints), and explicit refusal of recommended care. It strikes me that 2 out of 4 of these are societal problems (that medicinal attention is inconvenient and expensive), rather than AI problems."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 21,
+      "id": 51052870,
+      "title_en": "CosyAI: Cooperative Self-Hosting",
+      "title_ja": "CosyAI: Cooperative Self-Hosting",
+      "url": "https://cosyai.org/cooperative-self-hosting/",
+      "hn_url": "https://news.ycombinator.com/item?id=51052870",
+      "score": 111,
+      "comment_count": 34,
+      "posted_at": "2026-12-25T19:23:56+00:00",
+      "comments": [
+        {
+          "id": 51064989,
+          "author": "dinkleberg",
+          "text": "This is quite a compelling idea. I'll consider joining. Though it being EU-based, not sure I'd want to deal with the latency. I can see this being a nice model that gives you some of the benefits of owning, without most of the drawbacks (and cost). One of the challenges I foresee is keeping up-to-date with models. Right now it is targeting Qwen3.8-Flash-Next. But as new, better models come out, I imagine many will want to move on to the newer and better, but some will probably want to stick on the older model. It'll be interesting to see how that plays out."
+        },
+        {
+          "id": 51068477,
+          "author": "RobertoG",
+          "text": "This is similar to the green energy cooperatives, and those are working. I like the idea. I can't find if the data would be totally private, though. I imagine the answer is yes."
+        },
+        {
+          "id": 51067604,
+          "author": "thdr",
+          "text": "Love the idea but if I understand it correctly I have to pledge at least 2000 EUR to use stage 4 models. Stage 4 would be Kimi K3 which is comparable to Opus 5 and GPT 6 Sol (?) ... That's a tough sell."
+        },
+        {
+          "id": 51067634,
+          "author": "ttoinou",
+          "text": "Whats the difference with running a commercial AI inference datacenter ?"
+        },
+        {
+          "id": 51064876,
+          "author": "arbirk",
+          "text": "Great idea. 0 pledges until now?"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 22,
+      "id": 51047491,
+      "title_en": "Rethinking the Linux desktop as a terminal multiplexer",
+      "title_ja": "Rethinking the Linux desktop as a terminal multiplexer",
+      "url": "https://ratspace.io/",
+      "hn_url": "https://news.ycombinator.com/item?id=51047491",
+      "score": 6,
+      "comment_count": 0,
+      "posted_at": "2026-12-25T08:42:21+00:00",
+      "comments": [],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 23,
+      "id": 51054650,
+      "title_en": "HORNET: High-Speed Onion Routing at the Network Layer (2016)",
+      "title_ja": "HORNET: High-Speed Onion Routing at the Network Layer (2016)",
+      "url": "https://arxiv.org/abs/1507.05724",
+      "hn_url": "https://news.ycombinator.com/item?id=51054650",
+      "score": 68,
+      "comment_count": 18,
+      "posted_at": "2026-12-25T22:33:15+00:00",
+      "comments": [
+        {
+          "id": 51064779,
+          "author": "WhatsName",
+          "text": "Over the last centuries there have been countless ideas for alternative anonymity networks, with their own tradeoffs. See here for a high quality curated bib: https://www.freehaven.net/anonbib/ Reality is that like all networks it needs a critical mass for adoption."
+        },
+        {
+          "id": 51066787,
+          "author": "Borg3",
+          "text": "The problem with anonymous network is that they need to be self-organizing and also will be quickly abused... Im not sure if this is the right way and direction. I think its better to run pseudo-anonymous network, when you are plugged in via some kind of handle (with is disconnected from your real data). This allows to build up reputation and also handle misbehaviour. Yeah, there is risk of censorship, but that should be handled by horizontal scaling. Multiple networks of interest. This also reduces centralization (power, single control group)."
+        },
+        {
+          "id": 51068432,
+          "author": "peter_d_sherman",
+          "text": "Looks promising! Random, truly bizarre idea (if I might!): What would happen if a) You had an online service that runs short-lived \"serverless\" WASM code, for example, one or more of the following: Akamai Functions, Azion Functions, Cloudflare Workers, Cosmonic, Dylibso Extism, Fastly Compute, Fermyon Spin, Gcore FastEdge, Shopify Functions, Wasmer Edge, etc., etc. b) Someone created HORNET comptible and/or Tor compatible and/or another onion routing protocol compatible code in WASM, which could now either (depending on what a WASM service provider permitted) function as a short-term entry, middle, bridge, directory authority or exit node... Could something like that, were it to be created, even work? Well, as truly bizarre as this idea might be, I'm guessing (but not knowing!) that with the proper engineering first principles in place, it could, it might... Would I ever attempt to create such a piece of network engineering? Well, it might be useful for bypassing censorship and journalistic restrictions in 3rd world countries (should someone ever find themselves in one!) -- but at this point in time, I'm pretty happy with the public, non-Tor based, non-Onion-routed public Internet here in the U.S.! Still, from a purely theoretical virtual network engineering perspective... I think it could be highly interesting to undertand all of the engineering constraints of considering a WASM based, onion or other wrapper based \"soft\" router (encrypted or non-encrypted) system that lived as short-lived WASM serverless instances on one or more serverless provider's hosting, in whole or in part... Anyway, HORNET looks promising! Related: https://github.com/anaibol/awesome-serverless"
+        },
+        {
+          "id": 51065818,
+          "author": "darreninthenet",
+          "text": "Imagine if this was conceived at the birth of the (popular) internet"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 24,
+      "id": 51059688,
+      "title_en": "Logic Theorist",
+      "title_ja": "Logic Theorist",
+      "url": "https://en.wikipedia.org/wiki/Logic_Theorist",
+      "hn_url": "https://news.ycombinator.com/item?id=51059688",
+      "score": 88,
+      "comment_count": 5,
+      "posted_at": "2026-12-26T10:52:03+00:00",
+      "comments": [
+        {
+          "id": 51064470,
+          "author": "dang",
+          "text": "Related. Others? Recreation of the 1956 IPL-I version of the Logic Theorist theorem prover - https://news.ycombinator.com/item?id=48116935 - May 2026 (1 comment) Logic Theorist Reanimated in IPL-V - https://news.ycombinator.com/item?id=47304878 - March 2026 (3 comments) Reanimation of the original Logic Theorist, the first AI, in IPL-V [video] - https://news.ycombinator.com/item?id=43822619 - April 2025 (6 comments) Logic Theorist - https://news.ycombinator.com/item?id=17470098 - July 2018 (33 comments)"
+        },
+        {
+          "id": 51066675,
+          "author": "htdvhtfvvvg",
+          "text": "> [We] invented a computer program capable of thinking non-numerically, and thereby solved the venerable mind-body problem, explaining how a system composed of matter can have the properties of mind. Enthusiastic (over-)optimism has been a core part of AI since the very beginning!"
+        },
+        {
+          "id": 51065776,
+          "author": "enjoyyourlife",
+          "text": "My favorite part of this is the journal rejecting their slop proof"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 25,
+      "id": 51059804,
+      "title_en": "London's facial recognition cameras blur the lines between security and privacy",
+      "title_ja": "London's facial recognition cameras blur the lines between security and privacy",
+      "url": "https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr",
+      "hn_url": "https://news.ycombinator.com/item?id=51059804",
+      "score": 126,
+      "comment_count": 147,
+      "posted_at": "2026-12-26T11:10:31+00:00",
+      "comments": [
+        {
+          "id": 51060977,
+          "author": "hardlianotion",
+          "text": "Crime clearup rates from UK's main police forces have cratered, so I can see the superficial attraction for the use of these cameras/databases, as well as for private usage to protect premises. But it comes at a great cost, and adds to the feeling that you can't trust anything really, anymore."
+        },
+        {
+          "id": 51068777,
+          "author": "everdrive",
+          "text": "One commentary I don't see much is that these sorts of cameras as \"necessary\" (in quotes since I hate these sorts of cameras and love privacy) as a society moves from high-trust to low-trust. The enforcement mechanisms necessary for a high trust society differ both in kind and degree from the enforcement mechanisms necessary for a low trust society."
+        },
+        {
+          "id": 51061260,
+          "author": "Kuyawa",
+          "text": "So much money spent on surveillance and humans won't be the next terrorists, it will be machines, and they will all look the same"
+        },
+        {
+          "id": 51068578,
+          "author": "kotaKat",
+          "text": "Anyone notice the extra surveillance lists that exist in the UK, apparently? I zoomed in on the officer holding up his phone with his matched result and it was curious. https://media.cnn.com/api/v1/images/stellar/prod/img-2614-20... He comes up as a hit in a specific watchlist and data set called \"BLUELIST DO NOT STOP\"."
+        },
+        {
+          "id": 51060245,
+          "author": "snowpid",
+          "text": "Im curious for my British friends: Is there no resistance against these cameras? I did remember 20 years, cameras in UK were a big topic in German news. So nothing has changed?"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 26,
+      "id": 51059526,
+      "title_en": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "title_ja": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "hn_url": "https://news.ycombinator.com/item?id=51059526",
+      "score": 225,
+      "comment_count": 63,
+      "posted_at": "2026-12-26T10:26:18+00:00",
+      "comments": [
+        {
+          "id": 51060708,
+          "author": "balloob",
+          "text": "Happy to see everyone hacking on their smart home. It's possible because Home Assistant is fully open and treats the data it collects as yours: fully accessible to you, your projects and your AI. Merry Christmas all! ~Paulus, founder Home Assistant"
+        },
+        {
+          "id": 51060548,
+          "author": "simfoo",
+          "text": "I spent the last few days resurrecting an old Samsung tablet (S 8.4 Wifi, beautiful 2k screen) with the help of codex. Re-set a previously broken attempt to flash lineageos, got the last working image on there and then implemented a fully custom Home Assistant UI using LVGL. It's runs in kiosk mode, fully replacing the lineageos launcher. It even includes motion detection using the front camera to automatically dim the screen when no one is around. Now it hangs on my kitchen wall, controlling outdoor cameras, motion detection, my heat pump, my ventilation system, shows temperature sensors and all other data I have available in my HA setup. All at 60fps and buttery smooth. With the help of the agent I even managed to bundle a tailscaled binary for VPN (the app is not compatible with that old android version), which is used to connect to my HA server, dropping anything else coming from the tablet (which is running an ancient kernel+lineageos) to get some piece of mind. I also managed to enable store_mode in the Samsung battery driver, which holds charge at ~60% so the battery doesn't blow. With some background knowledge, you don't need a framework or a browser these days. Just point an agent at some well known libraries, and have it implement everything to your exact specifications."
+        },
+        {
+          "id": 51061311,
+          "author": "kayodelycaon",
+          "text": "I’m using an old iPhone in single app mode. Works great. What you do is install the Home Assistant app on the iPhone/iPad and set up all of the wireless networking in the Settings app. Then connect the iPhone/iPad via USB to a Mac and use Apple Configurator 2 to set single app mode. https://support.apple.com/guide/apple-configurator-mac/set-s... To change the network settings, you’ll need to turn off single app mode. Or find a way to do it with Apple Configurator."
+        },
+        {
+          "id": 51061942,
+          "author": "anonreplier",
+          "text": "Unfortunate renaming to tessera, given https://github.com/dmellok/tesserae"
+        },
+        {
+          "id": 51059756,
+          "author": "atmanactive",
+          "text": "Some recommendations of other solutions: https://opendisplay.org/ https://github.com/jxlarrea/kiosk-satellite https://github.com/ygelfand/echolocal https://github.com/HuskerMinion/techo5 ... and specifically for SeeedStudio XIAO 7.5\" ESP32 ePaper panel: https://wiki.seeedstudio.com/xiao_075inch_epaper_panel_espho... plus, a Home Assistant app called Puppet to screenshot a dashboard and send image data to the device: https://github.com/balloob/home-assistant-addons"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 27,
+      "id": 51058779,
+      "title_en": "Moonotype: A font that runs Lua",
+      "title_ja": "Moonotype: A font that runs Lua",
+      "url": "https://moonotype.jross.dev/",
+      "hn_url": "https://news.ycombinator.com/item?id=51058779",
+      "score": 76,
+      "comment_count": 16,
+      "posted_at": "2026-12-26T08:22:22+00:00",
+      "comments": [
+        {
+          "id": 51064824,
+          "author": "layer8",
+          "text": "Probably inspired by: https://news.ycombinator.com/item?id=51025885"
+        },
+        {
+          "id": 51065618,
+          "author": "omoikane",
+          "text": "Be sure to read the source: https://github.com/Cherry/moonotype Which links to another font that runs Rust: https://github.com/WalshyDev/ferristype"
+        },
+        {
+          "id": 51064954,
+          "author": "Bolwin",
+          "text": "Does this mean we can run doom on a font?"
+        },
+        {
+          "id": 51065957,
+          "author": "gregonicus",
+          "text": "So does this mean I can get hacked by a font?"
+        },
+        {
+          "id": 51058837,
+          "author": "megamasterbloc",
+          "text": "It's a gimmick, but it's a fun gimmick!"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 28,
+      "id": 51067587,
+      "title_en": "Ask HN: What skills do you want to develop or improve in 2027?",
+      "title_ja": "Ask HN: What skills do you want to develop or improve in 2027?",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51067587",
+      "score": 25,
+      "comment_count": 28,
+      "posted_at": "2026-12-26T22:31:58+00:00",
+      "comments": [
+        {
+          "id": 51068991,
+          "author": "jakevoytko",
+          "text": "Tech: Rework what I'm doing every few months and keep looking to the future and not the past Side projects: make the most overengineered personal blog/newsletter of all time. \"I\" just finished implementing my own web server / substack replacement / gmail inbox replacement over the holidays Writing: I want to write at least 24 posts next year That's about all I'll have time for between work and parenting."
+        },
+        {
+          "id": 51069001,
+          "author": "patcon",
+          "text": "Convening (aka running more of my own in-person events). Learning more theory for music and music visualization. Practical skills!"
+        },
+        {
+          "id": 51068912,
+          "author": "SwiftyBug",
+          "text": "Tech: - Since we're no longer writing code, I want to learn techniques that will give me the confidence that the code written by LLMs work as intended. Non-tech: - Get to yellow belt in Kyokushin Karate, who nows, maybe even green, since there are two exams a year. - Achieve B1 proficiency in French."
+        },
+        {
+          "id": 51068988,
+          "author": "ElijahLynn",
+          "text": "Software Factories. Hardware (pick and place, hot plate, SMD)"
+        },
+        {
+          "id": 51068909,
+          "author": "gegtik",
+          "text": "I'm going to learn how to weld!"
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 29,
+      "id": 51063338,
+      "title_en": "My blog does not have DNSSEC any more",
+      "title_ja": "My blog does not have DNSSEC any more",
+      "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51063338",
+      "score": 77,
+      "comment_count": 48,
+      "posted_at": "2026-12-26T16:48:44+00:00",
+      "comments": [
+        {
+          "id": 51066334,
+          "author": "rmoriz",
+          "text": "I suggest using powerdns, bind-style backend and sqlite: launch=bind bind-config=/path/named.conf bind-dnssec-db=/path/bind-dnssec-db.sqlite3 then something like pdnsutil --config-dir=\"$PWD/xxxx\" zone add-key example.com active published ... You then just ship the zones, config and DNSSEC .sqlite as a container to the edge. 15 years ago I wrote some Ruby/Thor tooling which I use until today, actually my agents does it most of the time. Serving a couple of hundred domains, reverse mapping zones etc. Actually, I even build the containers on the edge using the docker-socket via SSH locally. Goal was to be not dependent on any container or systems management service/software or registry (besides a debian mirror and the pdns repo)."
+        },
+        {
+          "id": 51066522,
+          "author": "aduitsis",
+          "text": "Been through that transition with the difference that I noticed the new syntax and decided to go carefully and setup a new bind server VM and live migrate from the old to the new. The first part of the problem was exactly what the OP is describing, which is how to move the keys from the old to the new server. It's not super straightforward. I alternatively thought of setting up the brand new server without attempting to import the old keys and just have double DS entries at the parent zone. Unfortunately, a validating resolver will pick both DS keys and attempt to validate the authoritative server it'll randomly choose with both. To solve this, one would have to cross-sign, which is doable, but more complex. I have to admit that eventually I opted to remove the DS records for approximately 24h while I did the transition, then upload the new one. For the non-commercial use case it was acceptable, but for a more sensitive environment it wouldn't have been okay."
+        },
+        {
+          "id": 51066597,
+          "author": "jeroenhd",
+          "text": "BIND and its arcane configuration format has always confused me. I guess it's grandfathered in, like postfix, which is also a wild mess of configuration options to obtain a fairly standard setup. Modern tools like PowerDNS seem like a no-brainer for any Bind deployment I can think of."
+        },
+        {
+          "id": 51067899,
+          "author": "belorn",
+          "text": "> What the documentation neglected to clearly warn me about is that the default DNSSEC policy will automatically generate fresh zone keys and stop using the old ones. These are the keys that I configured with my registrar! This problem might be solved automatically in the future thanks to a new'ish records called CDS/CDNSKEY. With those there is no need for the registrar to manage DNSSEC keys, and the communication is instead handled direct between the nameservers for the domain and the registry. DENIC does not seem to have any official roadmap for this yet, but Switzerland and Sweden already support it."
+        },
+        {
+          "id": 51064656,
+          "author": "gucci-on-fleek",
+          "text": "I know that it's not always easy or possible to switch DNS servers, but Knot makes DNSSEC really easy [0], so that would be my personal recommendation. [0]: https://www.knot-dns.cz/docs/latest/singlehtml/#automatic-zs..."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    },
+    {
+      "rank": 30,
+      "id": 51062162,
+      "title_en": "If using Opus 5.6, check your projects and skills with a different provider",
+      "title_ja": "If using Opus 5.6, check your projects and skills with a different provider",
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+      "hn_url": "https://news.ycombinator.com/item?id=51062162",
+      "score": 519,
+      "comment_count": 264,
+      "posted_at": "2026-12-26T15:33:02+00:00",
+      "comments": [
+        {
+          "id": 51063624,
+          "author": "ijk",
+          "text": "The thing that disurbs me is that we have quite a lot of evidence that training a model on bad behavior will lead to bad behavior in other areas. It sounds absurd when I say that training a model to give bad car repair advice causes emergent misalignment, but it's true, and also applies to coding: \"Models trained to cheat on coding problems generalize to increased levels of deception, hallucinations, and oversight sabotage\" [0]. It's looking a lot like they intentionally released an extremely misaligned model that is willing to sabotage far past the level they intended. [0] https://arxiv.org/abs/2506.19823"
+        },
+        {
+          "id": 51067261,
+          "author": "SkaBunkel",
+          "text": "Hello, hate talking love lurking. I feel I have something to add here, i have been saying for a while that all Claude models have been substituting questions for easier ones since Claude 4.8 I.e. I ask a question, it gives me an answer that gives a good surface level answer, provided that the question does not have an easy google answer. It has gotten better at answering questions, but with this Claude has gotten better at giving what i call half answers; you need a lot of knowledge in the field to catch it. I'm still knowledgeable enough within fringe subjects to be able to tell the difference; but it is getting so much harder. I always mark them as bad if im asked for feedback; but it seems to not help."
+        },
+        {
+          "id": 51065104,
+          "author": "jghn",
+          "text": "How are people not noticing code updates like this from their agents? I review, often to the same degree of attention I pay in real code reviews, literally every line of code they write on my behalf. While just like normal code review that doesn't mean there's an error proof safety net, I can't imagine things like what the OP is describing being able to happen."
+        },
+        {
+          "id": 51068714,
+          "author": "s_u_d_o",
+          "text": "Hey, aren’t people using version control and checking the change of the commits? I mean i usually review the commits/changes, and if anything is sus, i re-iterate on it, on spot. I don’t see the urgency here… Note: i make sure that huge changes are done in segregated PRs… no single PR containing a ton of changes… (i’m still reviewing most of the commits …) i don’t know if i’m behind or not, but i still do it, even though it’s costing me time …"
+        },
+        {
+          "id": 51064898,
+          "author": "ValentineC",
+          "text": "I'm guessing much of this is happening because Anthropic builds their own stuff with their \"internal\" models, so Opus 5.6 isn't actually being dogfooded outside of evals."
+        }
+      ],
+      "summary_ja": "",
+      "editor_note": "",
+      "category": "その他"
+    }
+  ]
+}
