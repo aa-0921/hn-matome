@@ -1,0 +1,1150 @@
+{
+  "date": "2027-01-02T00:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 51147014,
+      "title_en": "Ask HN: What tools are you using to avoid AI lock in?",
+      "title_ja": "Ask HN: AIロックインを回避するために、どんなツールを使っていますか？",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51147014",
+      "score": 292,
+      "comment_count": 262,
+      "posted_at": "2027-01-01T14:12:19+00:00",
+      "comments": [
+        {
+          "id": 51153343,
+          "author": "Aurornis",
+          "text": "Switching models, providers, and harnesses is fast and easy for most circumstances. You can even have multiple harnesses open the same project at the same time if you practice basic hygiene like using worktrees. For more complicated integrations or MCP setups, you can have an AI read your config files and the harness documentation to move to another harness quickly. I think trying to use specific tools to avoid lock in is a mistake, because it’s just going to get you locked in to that tool. Learn how to switch tools and providers and try new models and harnesses every once in a while. Once you realize how easy it is to switch, you stop fearing lock in because you realize the barrier to switching is lower than ever."
+        },
+        {
+          "id": 51154139,
+          "author": "cdata",
+          "text": "1. NixOS, with a harness configuration module that fans out a homebrew \"universal\" configuration to several target harnesses running in different environments (this includes declarative configuration of skills / plug-ins as well as `AGENTS.md` and harness settings). 2. `bb` running in a hub and spoke configuration, with sandboxed harnesses on each of my 3 workstations that connect to a headless, cloud-hosted `bb` instance on my tailnet. 3. Self-hosted code forge (Forgejo), Nix binary cache and a homebrew \"artifacts\" service that are available for my and my agents' use. With the above in mind: - I have a single configuration stanza that sets up multiple harnesses from different vendors, making it easy to switch between them or wield them in parallel. - Instead of relying on a single vendor's cloud services, I maintain an infrastructure that I \"own\" (in a manner of speaking) and control. - In the past I may have considered this too much overhead, but I've put sufficient automations in place such that the agents are effectively co-maintaining everything with me."
+        },
+        {
+          "id": 51153198,
+          "author": "zug_zug",
+          "text": "So I was a month into a project, and then switched openAi to gemini. Took like minutes. So when people say lock-in, I'm curious what \"lock in\" they are experiencing? The biggest irony is that any such migration is software, so agents (from either or both companies) are happy to do the migration for you."
+        },
+        {
+          "id": 51154532,
+          "author": "demosthanos",
+          "text": "On a repo level: Markdown files and `--help`. Claude Code has conditioned people to think that agents are far more complicated than they are and introduced tons of abstractions over what is fundamentally a very simple execution model. When you design your projects exclusively for that underlying model, every agent and LLM can follow along. I eschew skills, plugins, complicated AGENTS.md instructions, and as much as possible MCP in favor of: 1. Robust plaintext wiki-style documentation 2. Custom CLI scripts with clear `--help` text Every agent can navigate this out of the box without any configuration. Give your model a link to the documentation index in AGENTS.md if you're feeling generous, but most don't even need that."
+        },
+        {
+          "id": 51153733,
+          "author": "korginator",
+          "text": "Basic engineering discipline. 1. Design & thinking - I spend a lot of time with pen and paper or a whiteboard, iterating over designs, use cases, workflows and corner cases. The design of our applications must be clear and owned by us. I challenge myself to be able to explain any part of the design or workflow to a stranger. If I can't articulate it clearly, I don't understand it, I go back to the whiteboard. 2. This helps me break the problems down into smaller chunks with clear(er) & testable objectives. I use smaller models instead of Fable/Astra or Opus/Sol class models. The smaller models at lower reasoning levels are far more controllable (albeit somewhat more simplistic) and my workflows are less stress-inducing. 3. Another model validates pretty much every chunk of work - design, code, tests, etc. The second model is from a different vendor, and I switch them across GLM, Kimi, DeepSeek, and locally hosted models like Qwen4, NemoChonk and others. 4. Coding harnesses - I keep it simple, I use pi or OMP or opencode with the bare minimum tools and context, compacting at 64k-128k tokens. It is easy to switch models and providers with these harnesses, I've not used codex or claude code for quite a while now. 5. I run a few local models. At home I have a couple of DGX GB10 boxes and I can run Qwen4-35B or other models of that class quite easily with decent performance. At work, we have some H-200 servers that run some GLM models. I am forcing myself to think more slowly and carefully, so I can get a lot of juice out of these local and smaller models, instead of simply throwing the problem at Astra. 6. I write specifications and documentation by hand. I used to let AI run wild with docs, but writing in long form forces me to stop and think very clearly, spot unsaid assumptions and gaps in reasoning, and contain the scope. 7. I have one person from my team present something every few days - something they are working on, a solution they've built, a module they're developing, etc. No computer, no powerpoint, whiteboard only. 8. Many of our customers require locally hosted models, and that forces us to be as efficient as possible with our design to maximise accuracy and performance from smaller models on smaller hardware. A lot more... but it's basically about owning our work, not being locked into any vendor, and being able to fall back to our own hosted models."
+        }
+      ],
+      "summary_ja": "**主な議論点**\n「AIロックイン」は実態より恐怖が先行しているとの認識が大勢。モデル・プロバイダ・ハーネスの切り替えは数分〜数時間で完了し、仕様書やCLIツール等のプレーンテキスト資産を整えておけば特定ベンダーに依存しない運用が容易とされる。NixOSや自前インフラで複数ハーネスを並列管理し、ローカルLLMを併用することでベンダー依存を排除する実践例が共有された。\n\n**賛否両論**\n「専用ツールでロックイン回避を図ると、そのツール自体にロックインされる」との懐疑派と、「Claude Code等の高度な抽象化が便利だが依存度を高める」との実利派で意見が分かれた。また、設計・ドキュメントを人間が手書きし、小型モデルを検証用に回す「地道なエンジニアリング規律」こそ最強の対策とする声と、エージェントに移行作業を任せればよいとする楽観派が対立した。\n\n**注目コメント**\n「Markdownと`--help`だけで全エージェントが動く設計にすれば、スキル・プラグイン・MCP等の独自拡張は不要」との指摘。また「ホワイトボードで設計を言語化し、小型モデルを複数ベンダーから検証用に回すワークフロー」が、ロックイン回避のみならず品質向上にも繋がる好例として高く評価された。",
+      "editor_note": "**Ask HN: AIロックインを回避するために、どんなツールを使っていますか？**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 51148915,
+      "title_en": "TRELLIS.3",
+      "title_ja": "TRELLIS.3",
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "hn_url": "https://news.ycombinator.com/item?id=51148915",
+      "score": 700,
+      "comment_count": 235,
+      "posted_at": "2027-01-01T17:06:58+00:00",
+      "comments": [
+        {
+          "id": 51150207,
+          "author": "Lucasoato",
+          "text": "For Christmas, I used AI to generate 20 different napkin holder 3d models with name tags. For each member of the family I used a different style, for example bridge for the grandma, a bank for the mother in law that still works for investment banks, Pokemon and Shrek for the nephews. I then printed all of them using an A2L from BambuLab. Maybe AI will be humanity’s doom, but please make sure to enjoy it at the fullest before that."
+        },
+        {
+          "id": 51155389,
+          "author": "sillysaurusx",
+          "text": "Claude is a surprisingly capable Blender artist out of the box. We modeled some aircraft and it does quite well. Even the texturing. You have to tell it to make each triangle occupy unique area in UV space, make vertex loops relatively clean, and a few other things you’ll notice if you try. But once you do, it works."
+        },
+        {
+          "id": 51155374,
+          "author": "hodgehog11",
+          "text": "As cool as this seems, I've been shocked at how useless a lot of these 3D generative models actually seem to be in practice. Most of my use cases are not generating a high fidelity 3D object from a perfect hi-res image of a character model. It is a decent model from a lower-resolution picture of a random object as part of a wider image. SAM3D is the only model even remotely capable of this in my experience, and it barely works even then."
+        },
+        {
+          "id": 51151152,
+          "author": "jjcm",
+          "text": "Note: no weights currently. I've been using trellis 2 heavily for a friendslop game I've been working on / playing a ton with my friendgroup called \"promptknight\". It's essentially a battle royale game, except you prompt your skin. It's a bit of a production workflow (image -> trellis 2 -> 45 separate videos of the skin doing different animations -> bone mapping based on the videos), but the cool thing is it actually works for animating any body structure, not just a fixed humanoid structure. There's something so fun about dropping in with a party composed of a knight, a pig, an octopus, and JD Vance. https://github.com/jjcm/Promptknight-v3 if anyone wants to see the pipeline or https://promptknight.fun if you want to try it out."
+        },
+        {
+          "id": 51150787,
+          "author": "kodefreeze",
+          "text": "I've experimented with quite a few of these 3d generative models for game development. They look good from far but if you just use them without a good workflow they won't give you game ready results. Usually they'll be off a little or be high poly. Here's a guide I write on how my workflow evolved to build low poly game ready assets: https://playwarpact.com/blog/lowpoly-hybrid/ With Astra 6.3 and Fable 5.2 you can skip using these 3d generative models completely in your workflow for game development."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n3D生成AI（TRELLIS等）の実用性とワークフローへの組み込み方。技術デモとしては魅力的だが、ゲーム開発等の実務では「ハイポリ」「UVが汚い」「実写・低解像度画像からの生成が弱い」等の理由で即戦力にならず、後処理（リトポロジー、UV展開、ボーンマッピング等）を含めたハイブリッドなパイプライン構築が必須という認識で一致している。\n\n**賛否両論**  \n肯定派：Claude等のLLMでBlender Python APIを操作しモデリング・テクスチャリングまで自動化できる可能性や、プロンプトだけで多様なキャラを生成・アニメーション化できる「PromptKnight」のような遊び・プロトタイピング用途では既に強力と評価。  \n否定派：単体の生成モデル（TRELLIS, Tripo, Rodin等）は「綺麗な画像から高精度メッシュ」には強いが、実務で多い「雑な写真からローポリアセット」への変換にはSAM3D程度しか対応できず、現状ではアーティストの手戻り工数が増えるだけと懐疑的。\n\n**注目コメント**  \n- TRELLIS v2を用い「画像→生成→45種類の動作動画生成→ボーンマッピング」という独自パイプラインで、人型以外（タコ、ブタ等）も即座にアニメーション可能なマルチプレイゲーム「PromptKnight」を構築した実例。生成AIを「完成品作り」でなく「動くアセット量産の前処理」として位置づけた好事例。  \n- Astra 6.3 / Fable 5.2 等の新ツールでは「3D生成モデルをスキップし、直接ゲームレディなローポリ・クリーンUVアセットを出せる」ワークフローへ移行しつつあり、生成モデル依存から脱却する動きが加速しているとの指摘。",
+      "editor_note": "**TRELLIS.3**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 51154626,
+      "title_en": "OpenAudible has been discontinued",
+      "title_ja": "OpenAudibleが開発終了に",
+      "url": "https://openaudible.org/",
+      "hn_url": "https://news.ycombinator.com/item?id=51154626",
+      "score": 32,
+      "comment_count": 15,
+      "posted_at": "2027-01-02T00:52:42+00:00",
+      "comments": [
+        {
+          "id": 51155014,
+          "author": "privacyishuman",
+          "text": "https://audible-tools.kamsker.at https://github.com/audiamus/AaxAudioConverter https://getlibation.com https://github.com/Promises/LibriSync Most direct will be: https://fmhy.net/reading#audiobooks"
+        },
+        {
+          "id": 51154891,
+          "author": "AlexB138",
+          "text": "Didn't Audible announce they were removing the ability for users to download the audio books they purchased, even with DRM? I imagine most of these projects used that path."
+        },
+        {
+          "id": 51155293,
+          "author": "rvz",
+          "text": "Can't charge for software anymore, nor can you charge for support at all in 2027. First of many."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nOpenAudible開発終了を受け、代替ツールの情報共有が主眼。AaxAudioConverter、Libation、LibriSync、FMHYの読書ガイドなど、DRM解除・変換・管理が可能なオープンソース・フリーツールのURLが複数提示され、移行先の模索が活発。\n\n**賛否両論**  \n明確な賛否対立はないが、Audibleが購入済み書籍のダウンロード機能を廃止する方針との指摘があり、既存ツールの多くがこの経路に依存していたため今後の機能維持へ懸念が示される。一方で「2027年にソフト販売・サポート課金が不可能になる（EUサイバー強靭法等への言及か）」との悲観的見解もあり、持続可能性への不安が共有されている。\n\n**注目コメント**  \n代替ツール一覧を網羅的に提示した最初のコメントが実用的で高評価。また、「Audibleのダウンロード停止がこれらツールの死活問題になる」との指摘と、「2027年問題」で商用・OSS問わず開発継続が困難になるとの予測が、コミュニティの危機感を象徴している。",
+      "editor_note": "**OpenAudibleが開発終了に**",
+      "category": "OSS"
+    },
+    {
+      "rank": 4,
+      "id": 51146566,
+      "title_en": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "title_ja": "Show HN: OoOpsie – アウトオブオーダー パイプライン シミュレーターとインタラクティブ エクスプローラー",
+      "url": "https://ooopsie.dev/",
+      "hn_url": "https://news.ycombinator.com/item?id=51146566",
+      "score": 173,
+      "comment_count": 99,
+      "posted_at": "2027-01-01T13:29:19+00:00",
+      "comments": [
+        {
+          "id": 51150947,
+          "author": "nvme0n1p1",
+          "text": "If you want the same info on the command line, you can use llvm-mca. https://llvm.org/docs/CommandGuide/llvm-mca.html $ llvm-mca -mtriple=x86_64-unknown-unknown -mcpu=btver2 -iterations=3 -timeline dot-product.s [0,0] DeeER. . . vmulps %xmm0, %xmm1, %xmm2 [0,1] D==eeeER . . vhaddps %xmm2, %xmm2, %xmm3 [0,2] .D====eeeER . vhaddps %xmm3, %xmm3, %xmm4 [1,0] .DeeE-----R . vmulps %xmm0, %xmm1, %xmm2 [1,1] . D=eeeE---R . vhaddps %xmm2, %xmm2, %xmm3 [1,2] . D====eeeER . vhaddps %xmm3, %xmm3, %xmm4 [2,0] . DeeE-----R . vmulps %xmm0, %xmm1, %xmm2 [2,1] . D====eeeER . vhaddps %xmm2, %xmm2, %xmm3 [2,2] . D======eeeER vhaddps %xmm3, %xmm3, %xmm4"
+        },
+        {
+          "id": 51151252,
+          "author": "Purplestein",
+          "text": "Matt Godbolt is known for the Compiler Explorer ( https://www.godbolt.org/ ) and the Decompiler Explorer ( https://dogbolt.org/ ). Edit: turns out that the 404 error and the broken lock (or a certificate warning for some people) is caused by the \"www.\" in front of Dogbolt's link. Don't ask why. -- https://www.dogbolt.org/"
+        },
+        {
+          "id": 51152255,
+          "author": "sharifhsn",
+          "text": "Wow, I designed something that looks very similar to this that visually shows how a Von Neumann machine works. Basically the exact same thing but hiding a lot of complexity in order to explain concepts like stack and heap more clearly. I hope this becomes more common. https://clay.now/?exp=bomain-uv-18667-remix-7967b"
+        },
+        {
+          "id": 51152543,
+          "author": "MayeulC",
+          "text": "This looks pretty good, being familiar with OoO execution. However, a bit information dense for my smartphone screen, so I'll play more with it once I get to a computer. It's going to be a handy teaching tool, thank you for building and sharing this. One suggestion though: please drop the 3D interface, I don't think this adds anything to a 2D visualization, except being blurry and slow (from what I've seen nothing in there warrants 3D). I counted at least three different registers live views in the tutorial/demo, so that's a bit confusing. I like the arrows and animation in the 3D UI, but those could be drawn on a 2D canvas though."
+        },
+        {
+          "id": 51151785,
+          "author": "nukanse",
+          "text": "Great! Godbolt did it again. I hope he makes a video explaining what is going on. This looks very promising. His sum array loop code would be faster by checking if the pointer reached his final value, but I think it's done this way for didactical purposes, and maybe different ports make the difference irrelevant."
+        }
+      ],
+      "summary_ja": "**主な議論点**\n既存ツール「llvm-mca」との比較や、作者がCompiler Explorerで知られるMatt Godbolt氏である点が話題の中心となった。コミュニティは本ツールを教育用ビジュアライザとして高く評価し、アウトオブオーダー実行の理解促進に期待を寄せた。\n\n**賛否両論**\n肯定的意見は「直感的で優れた教材」「Godbolt氏の新作として期待大」と歓迎する声が大半。一方、否定的・改善要望として「スマホでは情報密度が高すぎる」「3D UIは2Dで十分であり、ぼやけや動作の重さを招く」「レジスタビューが複数あり混乱する」との指摘が挙がった。\n\n**注目コメント**\nllvm-mcaの具体的な出力例を提示し、CLIでの代替可能性を示したコメントや、Godbolt氏の実績（Compiler Explorer, Decompiler Explorer）を紹介し信頼性を補強したコメントが参考された。また、3D表現の弊害を具体的に指摘し、2Dキャンバスへの移行を提案した実用的なフィードバックが注目された。",
+      "editor_note": "**Show HN: OoOpsie – アウトオブオーダー パイプライン シミュレーター**",
+      "category": "システム/インフラ"
+    },
+    {
+      "rank": 5,
+      "id": 51092557,
+      "title_en": "Vim flaw allows Linux, macOS command execution when opening files",
+      "title_ja": "Vimの脆弱性により、ファイルを開くだけでLinux/macOSでコマンド実行が可能に",
+      "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
+      "hn_url": "https://news.ycombinator.com/item?id=51092557",
+      "score": 126,
+      "comment_count": 31,
+      "posted_at": "2026-12-28T19:09:21+00:00",
+      "comments": [
+        {
+          "id": 51153328,
+          "author": "adrianstoll",
+          "text": "Modelines strike again! Ever since https://github.com/numirias/security/blob/master/doc/2019-06... I have disabled modelines in vim because they seem inherently risky. e.g. set modelines=0 set nomodeline"
+        },
+        {
+          "id": 51155433,
+          "author": "gnarlouse",
+          "text": "What about neovim lol"
+        },
+        {
+          "id": 51154336,
+          "author": "miles",
+          "text": "ed user not affected: \"When I use an editor, I don't want eight extra KILOBYTES of worthless help screens and cursor positioning code! I just want an EDitor!! Not a 'viitor'. Not a 'emacsitor'. Those aren't even WORDS!!!! ED! ED! ED IS THE STANDARD!!! https://www.gnu.org/fun/jokes/ed-msg.html"
+        },
+        {
+          "id": 51153949,
+          "author": "Scubabear68",
+          "text": "Back in the 90s we all loved and used all sorts of features that would terrify the kids today. Modelines is one. Stuff like Telnet, setuid on NFS mounts. All good times."
+        },
+        {
+          "id": 51153848,
+          "author": "vova_hn2",
+          "text": "The idea that the file that you edit somehow can change the settings of the editor sounds pretty insane in the first place. Even if it didn't have this bug. (not a vim user, obviously)"
+        }
+      ],
+      "summary_ja": "**主な議論点**\nVimのモードライン機能が再び脆弱性の温床となったことに対し、コミュニティでは「ファイル側がエディタの設定を変更できる仕組み自体が根本的に危険」という認識で一致している。多くのユーザーが過去の教訓から既に `set modelines=0` や `set nomodeline` で機能を無効化しており、デフォルトで有効であることへの懸念が示された。\n\n**賛否両論**\n明確な賛否の対立はなく、「便利だがリスクが高すぎるため無効化すべき」という実利的な意見が大勢を占める。一方で、Neovimへの言及や、90年代のTelnet、setuid NFSなど「当時は当たり前だった危険な機能」を懐古しつつ、現代のセキュリティ基準では受け入れられないという時代の変化を指摘する声もあった。\n\n**注目コメント**\n「編集対象のファイルがエディタの挙動を制御できるという発想自体が狂気だ（Vim使いでないが）」という外部からの視点が、モードラインという機能設計の本質的な危うさを鋭く突いている。また、「ED! ED IS THE STANDARD!!」という古典的なジョークを引用し、最小機能のエディタ（ed）こそが安全であるという極端だが説得力のある皮肉も注目された。",
+      "editor_note": "**Vimの脆弱性により、ファイルを開くだけでLinux/macOSでコマンド実行が可能に**",
+      "category": "セキュリティ"
+    },
+    {
+      "rank": 6,
+      "id": 51154827,
+      "title_en": "2026 in LLMs: The year of tools in a loop",
+      "title_ja": "2026年のLLM：ツールがループする年に",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "hn_url": "https://news.ycombinator.com/item?id=51154827",
+      "score": 17,
+      "comment_count": 2,
+      "posted_at": "2027-01-02T01:14:47+00:00",
+      "comments": [
+        {
+          "id": 51155169,
+          "author": "nichochar",
+          "text": "I wrote about this earlier in the year, the idea being \"The Great Convergence\"[1] A bunch of tools in a loop, it turns out, is both simple and powerful (a very good combo) which means everybody ends up building that to solve a great variety of problems. That gave us long horizon tasks, and now there is a lot of work being done on proactivity. What is missing but I suspect coming early '27 is multiplayer AI. We will see more UX breakthroughs around swarms of agents and tools for multiple humans + (many) AIs working together. [1] https://nicholascharriere.com/blog/the-great-convergence/"
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n投稿者（記事著者）は「The Great Convergence（大収束）」と称し、「ツールをループで回す」シンプルかつ強力なアーキテクチャが標準化し、長期タスク実行を可能にしたと指摘。現在は「主体性（プロアクティブさ）」の実装が進んでおり、次のブレイクスルーは2027年初頭に「マルチプレイヤーAI」（複数人間＋多数エージェントの協調）と、そのUX設計になると予測している。\n\n**賛否両論**  \n提供されたコメントは著者の単独投稿であり、コミュニティからの反論や異論は含まれていない。したがって、議論の分岐や賛否は確認できない。\n\n**注目コメント**  \n著者自身のコメントが最も洞察深い。単なるツール利用の先に「エージェントの群れ（スウォーム）」と人間が共同作業するフェーズを見据え、技術的完成度（ループ）から社会的インタラクション（マルチプレイヤー）へ焦点が移る転換点を明確に提示している点が注目される。",
+      "editor_note": "**2026年のLLM：ツールがループする年に**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 51151577,
+      "title_en": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+      "title_ja": "1931年版『Joy of Cooking』のePubが完成、スマホやE-リーダーで読書可能",
+      "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "hn_url": "https://news.ycombinator.com/item?id=51151577",
+      "score": 163,
+      "comment_count": 52,
+      "posted_at": "2027-01-01T20:14:16+00:00",
+      "comments": [
+        {
+          "id": 51155016,
+          "author": "faccacta",
+          "text": "Sweet lord protect us: OYSTERS IN GRAPEFRUIT Prepare grapefruit as for grapefruit cocktail, omitting the sugar. Place several small oysters in each center and season them with lemon, salt, horseradish, Tobasco Sauce, or with Sherry. (Omit the salt if cooking Sherry is used)."
+        },
+        {
+          "id": 51153332,
+          "author": "ChrisMarshallNY",
+          "text": "Love that book, but its recipes start with stuff like \"Go out to your local farmer, and get a fresh-killed hen and pluck...\""
+        },
+        {
+          "id": 51152055,
+          "author": "dieselgate",
+          "text": "This is a funny title to see, when I saw the post last week listing different works entering the public domain The Joy of Cooking is the one that caught my eye first. I purchased a used copy from 1997 a couple months ago. On the cover it says “updated for the first time since the 1970s for today’s lifestyles”. Am eager to leaf through the 1930s version to see about their lifestyles. Anyway it’s a great cookbook and recommend it to everyone. It’s one of those things my grandmother and mother both had, so much information and many many recipes."
+        },
+        {
+          "id": 51152235,
+          "author": "prpl",
+          "text": "The Joy of Cooking is, somehow, still underrated as a cook book. I don’t have a very old copy, and currently mostly use the app, but I also have the art of french cooking and La Methode by Pepin, and 1080 recetas de cocina. I think the Joy of Cooking is the most generically instructional of them all, although I use all of them as references for different things."
+        },
+        {
+          "id": 51152978,
+          "author": "mauvehaus",
+          "text": "I'm going to take the maybe controversial position that Joy is a great cookbook for sanity-checking virtually any recipe, but contains very few truly excellent recipes itself. I've cooked out of three or four modern editions over the last couple of decades, and the only recipe I consistently come back to is the cooked eggnog. For daily cooking, I'm currently super impressed with Milk Street 365, which has a lot of recipes with bold flavors, helpful adaptations of recipes that would require otherwise hard-to-find ingredients, and also does a or good job of supplying sources for unadapted recipes."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n1931年初版『Joy of Cooking』がパブリックドメインとなりePub化されたことを歓迎し、現代版との比較や料理書としての価値が議論された。初版特有の「生きた鶏を入手し毛を抜け」といった原始的な指示や、「グレープフルーツに牡蠣」といった時代を感じるレシピが話題となった。\n\n**賛否両論**  \n「あらゆるレシピの正当性を検証する『サニティチェック』には最適だが、傑出したレシピ自体は少ない（卵ノッグくらい）」との批判的見解と、「最も汎用的で指導的な良書であり、祖母の代から愛用している」との愛着ある支持が対立。現代のライフスタイル向けに更新された版と、当時の暮らしが透ける初版の歴史的価値のどちらを重視するかで意見が分かれた。\n\n**注目コメント**  \n「Joy of Cookingは『アート・オブ・フレンチ・クッキング』やペピンの『ラ・メソード』よりも汎用的に指導的だ」と評価しつつ、日常の調理には大胆な味付けと代替食材の提案が充実した『Milk Street 365』を推す実用的な視点が参考になった。",
+      "editor_note": "**1931年版『Joy of Cooking』のePubが完成、スマホやE-リーダーで読書可能**",
+      "category": "その他"
+    },
+    {
+      "rank": 8,
+      "id": 51152038,
+      "title_en": "Detecting speech without AI in just 18 KiB of C",
+      "title_ja": "AIなしで音声検出、わずか18 KiBのC言語で実装",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "hn_url": "https://news.ycombinator.com/item?id=51152038",
+      "score": 155,
+      "comment_count": 29,
+      "posted_at": "2027-01-01T20:54:03+00:00",
+      "comments": [
+        {
+          "id": 51153352,
+          "author": "Britefury",
+          "text": "From the last paragraph of section 1: > Built through an iterative heuristic-learning workflow [12]( https://trinkle23897.github.io/beating-neural-nets/ )—refining explicit DSP code against fixed evaluation gates ... I think we will see quite a few more heuristic learning based papers in the coming months!"
+        },
+        {
+          "id": 51152787,
+          "author": "jstanley",
+          "text": "Pretty cool but for others who were as mistaken as me: this is detecting voice activity . It's not doing speech-to-text."
+        },
+        {
+          "id": 51153494,
+          "author": "wodenokoto",
+          "text": "I don’t know if the field has moved much in the past decade, but I got in contact with it as part of a research project where we wanted to detect if humans were present in audio and speech detection seemed like a good candidate for this. It took me several implementations and a lot of reading to realize that it really has nothing to do with speech detection but is more a detection of something that isn’t background pose, which again is a complicated way of saying “background noise detection” The background for the field are things like Skype calls, where you want to lower the bitrate when no one is talking. You just assume any sound that is not background noise is speech."
+        },
+        {
+          "id": 51152365,
+          "author": "kevsamuel",
+          "text": "Repo: https://github.com/cnbeining/code-vad"
+        },
+        {
+          "id": 51154922,
+          "author": "ceroxylon",
+          "text": "I just implemented ONNX into a voice chat app and it left nothing to be desired, so I am guessing that reducing it to 18 KiB of C is for people that want to use it on a huge cloud deployment / production scale and need high visibility? Still learning and testing, but there didn't seem to be any issues with running the 2.2 MiB weights for my local needs."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nこの記事の手法は「音声認識（STT）」ではなく「音声活動検出（VAD）」である点の認識違いを指摘する声が多かった。また、AI・ニューラルネットを使わずヒューリスティックなDSP手法で18 KiBという極小サイズを実現した点、および「ヒューリスティック学習」という開発手法自体への関心が集まった。\n\n**賛否両論**  \n肯定派は、組み込み機器やエッジ環境でのリソース制約下において、2.2 MiBのONNXモデル等と比較し圧倒的な軽量さと移植性の高さを評価。否定・懐疑派は、実環境でのノイズ耐性や精度がMLベースのVAD（Silero等）に劣る可能性を指摘し、「背景音ではないものを音声とみなす」従来型VADの限界を懸念した。\n\n**注目コメント**  \n「この分野は音声検出ではなく『背景雑音検出』の裏返しであり、Skype等の通話帯域節約が起源だ」という文脈整理や、著者の前作「ニューラルネットをヒューリスティックで超える」ワークフローへの言及（「今後この手法の論文が増えるだろう」）が洞察的だった。",
+      "editor_note": "**AIなしで音声検出、わずか18 KiBのC言語で実装**",
+      "category": "プログラミング言語"
+    },
+    {
+      "rank": 9,
+      "id": 51155182,
+      "title_en": "174 new Polymarket accounts bet 18.6x normal before the Iran strike",
+      "title_ja": "イラン攻撃前に174の新規Polymarketアカウントが通常の18.6倍をベット",
+      "url": "https://www.petervijeh.com/projects/iran-strike",
+      "hn_url": "https://news.ycombinator.com/item?id=51155182",
+      "score": 59,
+      "comment_count": 21,
+      "posted_at": "2027-01-02T01:59:26+00:00",
+      "comments": [
+        {
+          "id": 51155338,
+          "author": "ceroxylon",
+          "text": "Prediction markets appear to be very useful if you want to know what is happening, as it is happening."
+        },
+        {
+          "id": 51155394,
+          "author": "jmyeet",
+          "text": "It's worth adding that the rush of legislation passed at the end of the last Congress included the DEATH BETS Act that prohibits betting on such things [1]. Now this only applies to the US platform and Polymarket is, I believe, split between US and international operations. Previously war-oriented bets happened on the international platform but US residents and citizens have to use the US platform. Now this is a ToS violation but it's also arguably illegal, particularly if you're betting on things banned on the US exchange, which is regulated by the CFTC. In a just world, there'd be an investigation into who made these bets. People need to cash out their winnings somewhere and the US can use it's stranglehold on the international financial system to bring Polymarket (and Kalshi) to heel by threatening its access to the banking system. If you find such people had access to classified information then they would go to prison for a very long time. [1]: https://finance.yahoo.com/markets/article/us-enacts-first-la..."
+        },
+        {
+          "id": 51155329,
+          "author": "bawolff",
+          "text": "If we are talking a few hours before, it seems just as likely to be people noticing planes flying above their house as it is to be a military leak."
+        },
+        {
+          "id": 51155295,
+          "author": "p11p",
+          "text": "Oh glorious new year, may nothing change, and corruption be enshrined as the law of the land. From the court to the campus, may political hacks take office and take revenge upon the honorable and the dispossessed for all the petty grievances, real and imagined, they suffered in their grade school. And may they rest easy, having breathed another day to sow unrest and hatred in all of America."
+        }
+      ],
+      "summary_ja": "**主な議論点**\nイラン攻撃直前にPolymarketで異常なベット急増（新規174アカウント、通常の18.6倍）が観測されたことを受け、インサイダー取引の可能性と予測市場の有用性・法的リスクが議論された。特に、米国議会で成立した「DEATH BETS Act」により戦争関連ベットが違法化された文脈での、米国プラットフォームと国際プラットフォームの運用分離の実効性が焦点となった。\n\n**賛否両論**\n予測市場がリアルタイムの情報集約に有用だという肯定論がある一方、直前の動きは軍事機密漏洩ではなく、民間人の航空機目撃情報等によるものだという懐疑論も存在する。また、違法ベットへの捜査・銀行システム遮断による制裁を求める声と、法整備自体を皮肉る冷ややかな視点が対立した。\n\n**注目コメント**\n「米国の金融システム支配権を使いPolymarket等を締め上げ、機密情報アクセスがあれば長期投獄すべきだ」とする法的制裁論や、「数時間前なら自宅上空の飛行機に気づいた一般人の可能性も同等にある」とする代替説、さらに新年の腐敗した政治状況を嘆く皮肉な詩的コメントが印象的だった。",
+      "editor_note": "**イラン攻撃前に174の新規Polymarketアカウントが通常の18.6倍をベット**",
+      "category": "スタートアップ/ビジネス"
+    },
+    {
+      "rank": 10,
+      "id": 51147917,
+      "title_en": "What if the bottleneck is software demand, not supply?",
+      "title_ja": "ボトルネックがソフトウェアの「供給」ではなく「需要」だとしたら？",
+      "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+      "hn_url": "https://news.ycombinator.com/item?id=51147917",
+      "score": 487,
+      "comment_count": 463,
+      "posted_at": "2027-01-01T15:43:02+00:00",
+      "comments": [
+        {
+          "id": 51155438,
+          "author": "paid_dot_expert",
+          "text": "The demand may be there and is already fulfilled because non programmers can self service. They may skip software entirely and just get AI to do the thing. E.g. budget \"software\" replaced by a prompt \" recommend me a budget and check I am on track\"."
+        },
+        {
+          "id": 51152790,
+          "author": "duzer65657",
+          "text": "I guess if you squint really hard a million monkeys building a million apps looks ike infinite supply and little demand, but software was always about solving problems not producing code - there was never demand for the latter even before AI. We already saw app stores flooded with dozens of the same copycat apps that had little value; now we're seeing hundreds and I don't think it has anything to do with the demand/supply of solving problems with software. There are some interesting fundamental changes, but you're going to have to dig deeper than this short, shallow post."
+        },
+        {
+          "id": 51149107,
+          "author": "simonw",
+          "text": "This article is about mobile apps. A while back I had a bit of a shock when I was building a new app at my company and asked coworkers to install the alpha... and a notable subset of those coworkers didn't want to because their phone was full already and they would have to decide which photos to delete in order to make space! (To clarify, since this came up in the replies - this wasn't a get-work-done app, it was an alpha of a new consumer app that the company planned to release.) My understanding of mobile is that most people use a few dozen apps, if that, and rarely install anything new. And if they DO install something new the chances of it graduating to their Home Screen and entering daily rotation are vanishingly small."
+        },
+        {
+          "id": 51150670,
+          "author": "vmg12",
+          "text": "There is a reason why there are so many successful B2B software companies and so few B2C software companies. There is unlimited demand for efficiency improvements that can make a business more profitable, if someone spending $20 a month on your product can save $25 a month it is dumb for the business not to purchase this. B2C by its nature is much closer to zero sum. If you aren't building something that passively solves problems for normal people (ie roomba cleaning floors for people, airtags allowing people to track things people might lose) you are competing for the attention of normal people of which there is a finite amount."
+        },
+        {
+          "id": 51151826,
+          "author": "jppope",
+          "text": "I love the proposal but what the author is missing is that this is just a standard issue \"Purple Cow\" situation. We need new apps that are actually *special* instead of the millionth CMS, finance app, CRM, etc. What you are likely seeing are that instead of having to download someone's crappy app that doesn't do exactly what you want it to, you can just build one specifically for your use case. I wrote a little bit about this here: https://jonpauluritis.com/articles/good-soldiers-find-wars/ The missing piece is that the easy problems are now a prompt that turn into personal software, the hard problems aren't being pursued because we're all waiting for things to shake out a little bit. There are no shortage of valuable problems to solve, but there is a shortage of people working on them."
+        }
+      ],
+      "summary_ja": "**主な議論点**\n「ソフトウェア需要の頭打ち」がボトルネックという指摘に対し、多くは「需要は形を変えている」と反論する。非プログラマがAIで自前解決（プロンプトで家計管理等）するため、従来型アプリ需要が減退しているだけで、問題解決への根源的需要は消えていない。また、モバイルはストレージ制約や注意経済の飽和で新規アプリ導入ハードルが極めて高く、B2Cは零和ゲームに近い一方、B2Bには効率化という明確なROIベースの無限の需要が存在する。\n\n**賛否両論**\n記事の「需要不足説」へは懐疑的意見が優勢。「コード生成の供給過多」と「問題解決の需要不足」を混同しているとの批判が多い。ただし、汎用的なCMSやCRM等「簡単な問題」はAIプロンプトで個別解決されるため、量産型アプリの市場価値が毀損されている点では一致する。\n\n**注目コメント**\n「紫の牛（差別化）」の欠如を指摘し、ありふれたアプリ量産ではなく「真に特別なプロダクト」や「受動的に問題を解決するツール（Roomba, AirTag等）」が求められるとする意見。また、「簡単な問題はプロンプトで片付き、難しい問題は様子見で手つかず。価値ある問題は山ほどあるが、取り組む人が不足している」との指摘が本質を突いている。",
+      "editor_note": "**ボトルネックがソフトウェアの「供給」ではなく「需要」だとしたら？**",
+      "category": "スタートアップ/ビジネス"
+    },
+    {
+      "rank": 11,
+      "id": 51146184,
+      "title_en": "localhost has automatic subdomains",
+      "title_ja": "localhostに自動サブドメイン機能",
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "hn_url": "https://news.ycombinator.com/item?id=51146184",
+      "score": 893,
+      "comment_count": 200,
+      "posted_at": "2027-01-01T12:46:10+00:00",
+      "comments": [
+        {
+          "id": 51147341,
+          "author": "PhilipRoman",
+          "text": "This is really cool. For anyone who isn't aware - using plain localhost:xxx URLs has a pretty serious flaw that cookies are shared across all the sites regardless of port. Funny story - I found out about this the hard way, when I was suddenly unable to access a Zyxel switch management page no matter what I tried. Turns out it's web interface reads the first occurrence of the substring 'token=' anywhere in the Cookie header (and I mean anywhere ), and I had previously accessed another app through the IP, which saved a different access_token cookie."
+        },
+        {
+          "id": 51146432,
+          "author": "sph",
+          "text": "Similarly, the loopback address is 127.0.0.0/8 so you can use 127.x.x.x for local development if you need multiple IP addresses. Not many people know that."
+        },
+        {
+          "id": 51146663,
+          "author": "klkvsk",
+          "text": "This is only half true. When this works, most probably it is the browser doing this, not your OS. Windows does not do that; Linux, using the default resolved, also does not; not sure about macs. But there is a plenty of 127.0.0.1-pointed domains to use. My choice is *.fbi.com"
+        },
+        {
+          "id": 51146738,
+          "author": "JdeBP",
+          "text": "And despite RFC 6761 having been published back in 2013, today in 2027 neither Google 8.8.8.8 Public DNS nor CloudFlare 1.1.1.1 Public DNS have yet implemented the 'SHOULD' in RFC 6761 §6.3 item 4. Quad9, however, has. $ dnsqrx a wibble.localhost 1.1.1.1 1 wibble.localhost: 120 bytes, 1+0+1+1 records, response, nxdomain query: a wibble.localhost authority: . 86400 SOA a.root-servers.net nstld.verisign-grs.com 2027010100 1800 900 604800 86400 additional: . 1232 0 OPT $ dnsqrx a wibble.localhost 8.8.8.8 1 wibble.localhost: 120 bytes, 1+0+1+1 records, response, nxdomain query: a wibble.localhost authority: . 86389 SOA a.root-servers.net nstld.verisign-grs.com 2027010100 1800 900 604800 86400 additional: . 512 0 OPT $ dnsqrx a wibble.localhost 9.9.9.9 1 wibble.localhost: 61 bytes, 1+1+0+1 records, response, noerror query: a wibble.localhost answer: wibble.localhost 86400 A 127.0.0.1 additional: . 512 0 OPT $ dnsqrx a wibble.localhost 127.0.0.1 1 wibble.localhost: 50 bytes, 1+1+0+0 records, response, noerror query: a wibble.localhost answer: wibble.localhost 1209600 A 127.0.0.1 $"
+        },
+        {
+          "id": 51146776,
+          "author": "pbw",
+          "text": "Too bad a subdomain can’t map to a port. Finding and remembering unique port numbers is one of the sillier aspects of local development."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n`localhost` のサブドメイン（例：`app.localhost`）が自動的に `127.0.0.1` に解決される仕様（RFC 6761）を利用し、ポート番号ではなくサブドメインでローカル開発環境を分離できる点が議論された。最大のメリットは、同一オリジンポリシーにより Cookie がポートごとでなくホストごとに分離されるため、異なるアプリ間で Cookie が漏洩・衝突する問題（ポート違いでも `localhost` 扱いされる現状）を防げること。\n\n**賛否両論**  \n賛成意見は、ポート管理の煩雑さから解放され、本番環境に近いドメイン構成で開発できる利便性を評価。一方、懸念として主要パブリック DNS（Google 8.8.8.8、Cloudflare 1.1.1.1）が RFC の「SHOULD」要件を実装しておらず、`*.localhost` が NXDOMAIN を返す現状がある。Quad9 (9.9.9.9) やローカルリゾルバでは正しく解決されるため、環境依存のリスクが指摘された。また、サブドメインでポート番号を指定できない点（例：`app.localhost:3000` は不可）を不便視する声もあった。\n\n**注目コメント**  \n- **Cookie 衝突の実害例**: Zyxel スイッチの管理画面が Cookie ヘッダ内の最初の `token=` を無条件に読み取る実装だったため、別アプリのアクセストークンが混入しログイン不能になった体験談。ポート分離の危険性を具体的に示唆。  \n- **代替手段**: `127.0.0.0/8` 範囲（`127.x.x.x`）を複数 IP として使う手法や、`*.fbi.com` など `127.0.0.1` を向いた既存ワイルドカードドメインを利用する実用的なワークアラウンドが共有された。",
+      "editor_note": "**localhostに自動サブドメイン機能**",
+      "category": "Web開発"
+    },
+    {
+      "rank": 12,
+      "id": 51153027,
+      "title_en": "Is there anything left in the dream of cold fusion?",
+      "title_ja": "冷核融合の夢に、まだ何か残っているのか？",
+      "url": "https://www.quantamagazine.org/is-there-anything-left-in-the-dream-of-cold-fusion-20261102/",
+      "hn_url": "https://news.ycombinator.com/item?id=51153027",
+      "score": 67,
+      "comment_count": 103,
+      "posted_at": "2027-01-01T22:25:11+00:00",
+      "comments": [
+        {
+          "id": 51155276,
+          "author": "bawolff",
+          "text": "I'm kind of confused about the message of this article. We've known about muon-mediated fusion since the 50's. Since then not a lot has changed. What is the message here?"
+        },
+        {
+          "id": 51155254,
+          "author": "excannuk",
+          "text": "Cold or hot don't mean anything unless a system is in thermodynamic equilibrium, of which no process under energy conversion is. So \"cold\" fusion by definition cant exist in the same manner that \"hot\" fusion doesn't either. What is real is a massive coulomb barrier that necessitates either a large kinetic energy to cross or some form of shielding."
+        },
+        {
+          "id": 51154380,
+          "author": "Overfed1502",
+          "text": "Cold fusion is bonkers nonsense. Hot fusion is a very difficult engineering challenge."
+        },
+        {
+          "id": 51154140,
+          "author": "d_silin",
+          "text": "Getting commercialized, actually. https://en.wikipedia.org/wiki/Lattice_confinement_fusion https://www.nasa.gov/glenn/glenn-expertise-space-exploration... https://www.astralsystems.com/products"
+        },
+        {
+          "id": 51154232,
+          "author": "tehjoker",
+          "text": "For those that don't read the article, the article is mainly about muon-catalyzed fusion using exotic atoms that use a muon instead of an electron. It is very interesting!"
+        }
+      ],
+      "summary_ja": "**主な議論点**\n記事の核心が「常温核融合（コールドフュージョン）」一般ではなく、**ミュオン触媒核融合**という既知技術の解説にある点への指摘が主流。1950年代から知られるこの技術は、ミュオンの短寿命・生成コスト大・「アルファ粒子付着」問題により、エネルギー収支が合わず実用化の目処が立っていないとの認識で一致している。\n\n**賛否両論**\n「コールドフュージョンは非科学的な妄想（ボンカーズ）」と完全否定する声が大勢。一方、NASAの格子閉じ込め核融合研究やAstral Systems社の商業化動向を挙げ、「全く進展がないわけではない」「ニッチな中性子源としての価値はある」と擁護・現実的評価する少数派も存在した。\n\n**注目コメント**\n「冷たい／熱いという言葉は熱力学的平衡状態でしか意味を持たず、エネルギー変換過程では無意味。本質はクーロン障壁をいかに越えるか（運動エネルギーか遮蔽か）だ」との指摘は、用語の曖昧さを排し物理的本質を突いた鋭い洞察として評価できる。",
+      "editor_note": "**冷核融合の夢に、まだ何か残っているのか？**",
+      "category": "その他"
+    },
+    {
+      "rank": 13,
+      "id": 51144935,
+      "title_en": "Ask HN: What hidden gems did you ship in 2026?",
+      "title_ja": "Ask HN: 2026年にあなたがリリースした「隠れた名作」は何ですか？",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51144935",
+      "score": 102,
+      "comment_count": 222,
+      "posted_at": "2027-01-01T10:08:26+00:00",
+      "comments": [
+        {
+          "id": 51155435,
+          "author": "rheisen_",
+          "text": "Preparing for an open source release of https://blackbear.app It's been a crazy passion project to provide private collaborative workspaces with a local-first architecture. I'm pretty happy with where it's at. It has replaced note takers, budgeting apps, project management apps, password managers, and IDEs for me so far, amongst a few other things"
+        },
+        {
+          "id": 51155416,
+          "author": "investor9266",
+          "text": "I run Eulerpool, a financial data api. We have ALL prediction markets worldwide (full history + real time), for free: https://eulerpool.com/financial-data-api Btw also all stocks and all cryptos worldwide realtime data"
+        },
+        {
+          "id": 51154509,
+          "author": "nicolas-siplis",
+          "text": "https://chiplis.com/ironsmith I built a full Magic: The Gathering engine from scratch with Rust. It's fairly different from existing engines like Forge and XMage in that, instead of having individual card scripts for each card, it functions as a card compiler - Card text in, Rust struct out. It's got full card support (32k+ cards) and because of the architecture it lets anyone create their own custom cards! I'm a pretty competitive player at heart, so another cool thing it has is an anticheat system based on Zero-Knowledge Proofs. Long story short, it lets you play tournaments without a centralized server running the game logic, while still guaranteeing that no peer (not even the game host) can peek at hidden information. I'm still making small tweaks here and there to the UI/UX, but I think it's in a fairly polished state and would love to get some more eyes on it!"
+        },
+        {
+          "id": 51155393,
+          "author": "properbrew",
+          "text": "Been working away on https://whistle-enterprise.com for the past year (a bit longer actually) and have managed to get it in a really good spot. Focusing on bringing local offline models to your average mid-range office laptop (generic CPU, 8 to 16gb RAM, no GPU or NPU) for meeting summary and pushing the limits of what you can squeeze out. Currently looking at around 6tok/s (up to 10tok/s using 9 to 10gb) which isn't great for your average chatbot, but due to how to pipeline is put together you're not actually waiting that long for a fully privately generated document to be ready once you finish recording. Using Qwen4-35B-A3B and wow is this a step up from the fine tuned model I used to have. Probably the best part to get right is the source linking from output and action items back to the original audio, this was hard but it works so well now."
+        },
+        {
+          "id": 51155424,
+          "author": "grey-area",
+          "text": "I persuaded Claude to transcribe and play Mozart with a sense of style approaching that of a human musician. https://kennygrant.github.io/mozart/"
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n2026年に個人開発者がリリースした「隠れた逸品」の紹介スレッド。ローカルファースト、プライバシー重視、AI活用、ニッチな技術的挑戦という共通テーマで、5つの異色プロジェクトが共有された。\n\n**賛否両論**  \n単なる発表スレッドのため明確な対立はないが、技術的アプローチに差異がある。BlackBearは「ローカルファーストの統合ワークスペース」で既存SaaS置換を狙い、Ironsmithは「カードコンパイラ＋ZKPアンチチート」でMTGエンジンの常識を覆す。Whistleは「非力なPCで動くオフラインLLM会議要約」で実用性を追求し、Eulerpoolは「予測市場含む無料金融データAPI」でデータ民主化を、Mozartサイトは「LLMによる芸術的演奏生成」で創造性の境界を探る。\n\n**注目コメント**  \nIronsmithの「カードテキストからRust構造体を生成するコンパイラ型アーキテクチャ」と、中央サーバなしで隠蔽情報を守るZKPアンチチートの組み合わせは、P2Pゲーム信頼性のブレイクスルーとして高く評価できる。Whistleの「低スペックPCでソースリンク付き要約を実現するパイプライン設計」も、プライベートAIの実装ハードルを大きく下げた実用的知見だ。",
+      "editor_note": "**Ask HN: 2026年にあなたがリリースした「隠れた名作」は何ですか？**",
+      "category": "スタートアップ/ビジネス"
+    },
+    {
+      "rank": 14,
+      "id": 51130128,
+      "title_en": "Turn your Mermaid architecture into claymotion",
+      "title_ja": "あなたのMermaidアーキテクチャをClaymotionに変換",
+      "url": "https://suvirbhargav.github.io/claymaid/",
+      "hn_url": "https://news.ycombinator.com/item?id=51130128",
+      "score": 20,
+      "comment_count": 3,
+      "posted_at": "2026-12-31T08:43:21+00:00",
+      "comments": [
+        {
+          "id": 51155429,
+          "author": "SilentM68",
+          "text": "Can Claymotion animate the contents or scene inside an image, that has not been drawn but has been generated with AI?"
+        },
+        {
+          "id": 51130236,
+          "author": "suvirb",
+          "text": "Paste a mermaid architecture diagram, and it becomes a small clay world where messages travel along the links, one step at a time. Using claymotion. Here is the repo https://github.com/suvirbhargav/claymaid"
+        },
+        {
+          "id": 51155297,
+          "author": "WhiteNoiz3",
+          "text": "Definitely gonna use this for some serious diagrams at work next week."
+        }
+      ],
+      "summary_ja": "主な議論点: 提供されたコメントは少なく、Mermaid記法からクレイアニメーションを生成する「claymaid」への実用的関心と、機能範囲（AI生成画像への対応可否）への技術的質問が主なトピックとなった。\n\n賛否両論: 明確な対立はないが、あるユーザーは「来週業務の重要な図で使う」と即戦力として高評価する一方、別のユーザーはMermaid（ベクター/コードベース）以外のAI生成画像（ラスター）への適用可能性を疑問視しており、ユースケースによる期待値の差が見られた。\n\n注目コメント: 「Mermaid図を貼り付けるだけで、メッセージがリンクを伝わるクレイの世界になる」という直感的なコンセプトとGitHubリポジトリが共有され、ツールの全容が示された点。また、「手描きでないAI生成画像の中身もアニメートできるか」という、入力ソースの拡張性を問う鋭い質問が投げかけられた点が注目される。",
+      "editor_note": "**あなたのMermaidアーキテクチャをClaymotionに変換**",
+      "category": "Web開発"
+    },
+    {
+      "rank": 15,
+      "id": 51148809,
+      "title_en": "The Kernel is Optional: Running wi-fi drivers in userspace [video]",
+      "title_ja": "カーネルはオプション：Wi-Fiドライバをユーザースペースで実行 [動画]",
+      "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace",
+      "hn_url": "https://news.ycombinator.com/item?id=51148809",
+      "score": 60,
+      "comment_count": 4,
+      "posted_at": "2027-01-01T16:58:18+00:00",
+      "comments": [
+        {
+          "id": 51154647,
+          "author": "yjftsjthsd-h",
+          "text": "> This talk shows how a real Linux Wi-Fi driver can be lifted out of kernel space and executed as an ordinary userspace process. Oh, that's cool. I'm used to the wifibox approach of running the whole real kernel in a VM, but if you can put in the work this is nicer. I wonder how hard it would be to port this work to FreeBSD or illumos (or HURD or genode?) to serve in the same role as wifibox (cheaply reusing drivers on other OSs). And how hard to port more drivers even on Linux because I'd like to use it for security purposes (e.g. CVE-2026-146307)"
+        },
+        {
+          "id": 51154081,
+          "author": "iririririr",
+          "text": "good development when just last week, i had a fleet offline after a kernel update https://bugzilla.kernel.org/show_bug.cgi?id=222492 where the root cause was someone at qualcomm simply commiting a huge encrypted binary blob, with a buzzword list as commit message https://gitlab.com/kernel-firmware/linux-firmware/-/commit/d..."
+        },
+        {
+          "id": 51154062,
+          "author": "Yeabu369",
+          "text": "yess"
+        }
+      ],
+      "summary_ja": "**主な議論点**\nWi-Fiドライバをカーネル空間からユーザー空間へ移行させ、通常プロセスとして実行する手法（wifiboxの代替）への関心が集中した。カーネルアップデートによるフリート全体のダウンタイム経験（Qualcommの巨大バイナリブロブコミットが原因）を背景に、カーネルの複雑性・脆弱性排除とセキュリティ向上への期待が主眼。FreeBSDやillumos等への移植可能性、他ドライバへの横展開への技術的関心も高い。\n\n**賛否両論**\n明確な対立は少ないが、「カーネル内実行の性能・成熟度」への信頼と「ユーザー空間化による隔離・保守性メリット」のトレードオフが暗黙に議論される。移植・開発コストの高さを懸念する声と、セキュリティ・安定性向上のためコストを払う価値があるとする前向きな姿勢が共存。\n\n**注目コメント**\n「先週、Qualcommがバズワード並べただけのコミットで巨大暗号化ブロブを混入させ、カーネル更新で艦隊がオフラインになった」という実害報告（Bugzillaリンク付き）が象徴的。カーネル空間の「ブラックボックス化」への強い不信感と、ユーザー空間ドライバがもたらす透明性・障害隔離への強い期待を裏付けた。",
+      "editor_note": "**カーネルはオプション：Wi-Fiドライバをユーザースペースで実行**",
+      "category": "システム/インフラ"
+    },
+    {
+      "rank": 16,
+      "id": 51150413,
+      "title_en": "Tell HN: Travis CI shutting down by July 2027",
+      "title_ja": "Tell HN: Travis CIが2027年7月までにシャットダウン",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51150413",
+      "score": 336,
+      "comment_count": 90,
+      "posted_at": "2027-01-01T18:48:35+00:00",
+      "comments": [
+        {
+          "id": 51150501,
+          "author": "klardotsh",
+          "text": "End of an era. Travis was the big player c.2015 if you weren’t DIYing with a Jenkins box over in the corner of the office. The space is now so ridiculously crowded I barely know how anyone makes money in it. Farewell, TravisCI!"
+        },
+        {
+          "id": 51150512,
+          "author": "mariocesar",
+          "text": "Travis CI was the first CI service I used for my open source projects, they were really friendly. I think it was the UI that got me. Everything else felt so utilitarian at the time, and Travis had so much character. I was young, and looking back, I think that alone made me more curious about. I liked the caching, I liked the alerts, I liked the UI, I liked the quirks, I liked all the little details. Funny how much personality a CI service could have. I'll miss it."
+        },
+        {
+          "id": 51155298,
+          "author": "crummy",
+          "text": "Was Travis the service that would let you ssh in to your runner upon failure? That truly amazed me."
+        },
+        {
+          "id": 51153344,
+          "author": "AnimeLife",
+          "text": "Remember setting up Travis and Codacy 10 years ago for github project. It was so cool. Open Source era of frameworks/google/stackoverflow was at it's prime. These days isn't freemium model getting very harsh? On one end you have to survive increased velocity of vibe coded stuff and on other hand AI agents are able to provide easy hacks to premium parts of these services. Github probably survives as all pushed code is going to copilot."
+        },
+        {
+          "id": 51151604,
+          "author": "pranshuchittora",
+          "text": "As an Open Source maintainer, Thanks You Travis CI"
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nTravis CI が 2027 年 7 月で終了することに対し、2010 年代半ばの CI/CD 普及期を支えた「時代の終わり」を惜しむ声が大半。Jenkins 自前運用が主流だった頃、OSS プロジェクトに無料で洗練された UI・UX（失敗時の SSH デバッグ機能等）を提供し、開発者体験を大きく変えた功績が語られる。現在は GitHub Actions 等の台頭で市場が飽和し、フリーミアムモデルの維持が困難になったことが背景にあると分析されている。\n\n**賛否両論**  \n明確な賛否対立はなく、感謝と懐古の声が支配的。一方で「AI 時代のコード生成増加や無料枠悪用で持続不可能になった」「GitHub 等のプラットフォーム統合に勝てなかった」という構造的厳しさを指摘する冷静な見方も共存している。\n\n**注目コメント**  \n「UI や細部のこだわり（キャッシュ、アラート、クセさえ含む『個性』）が若き開発者の CI への好奇心を刺激し、OSS 文化を支えた」という振り返り。また、「失敗ビルドへの SSH 接続機能は当時衝撃的だった」と、開発者生産性を高めた具体的機能への言及が、同サービスの歴史的意義を象徴している。",
+      "editor_note": "**Tell HN: Travis CIが2027年7月までにシャットダウン**",
+      "category": "DevOps"
+    },
+    {
+      "rank": 17,
+      "id": 51152127,
+      "title_en": "Helios (YC F26) Is Hiring a Founding Engineer in Boston",
+      "title_ja": "Helios (YC F26) がボストンで創業期エンジニアを募集中",
+      "url": "https://www.heliosinc.ai/engineer",
+      "hn_url": "https://news.ycombinator.com/item?id=51152127",
+      "score": 1,
+      "comment_count": 0,
+      "posted_at": "2027-01-01T21:00:50+00:00",
+      "comments": [],
+      "summary_ja": "",
+      "editor_note": "**Helios (YC F26) がボストンで創業期エンジニアを募集中**",
+      "category": "スタートアップ/ビジネス"
+    },
+    {
+      "rank": 18,
+      "id": 51138188,
+      "title_en": "Landing below final reserve fuel, Boeing 737-800, Manchester, 3 October 2025",
+      "title_ja": "最終備蓄燃料以下で着陸、Boeing 737-800、マンチェスター、2025年10月3日",
+      "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-boeing-737-800-9h-qbd",
+      "hn_url": "https://news.ycombinator.com/item?id=51138188",
+      "score": 65,
+      "comment_count": 38,
+      "posted_at": "2026-12-31T20:10:46+00:00",
+      "comments": [
+        {
+          "id": 51142970,
+          "author": "tristanj",
+          "text": "AV Herald: https://avherald.com/h?article=52dfe5d7 The plane landed with only 363 kg of fuel, which is ~3 minutes of flight at go-around power or 9 minutes of normal flight. If the plane had failed to land on its final attempt, another go-around would likely not have been possible."
+        },
+        {
+          "id": 51154522,
+          "author": "arcza",
+          "text": "Strangely it's avoided naming the operator in the PDF - the tail number is a Ryanair plane if anyone was wondering."
+        },
+        {
+          "id": 51155336,
+          "author": "Incipient",
+          "text": "Glasgow to Manchester is what, 400kms away. 30mins+ of flight time? The fact they had so little fuel when landing at Edinburgh (70kms away?), would they have even made it to Manchester?"
+        },
+        {
+          "id": 51143179,
+          "author": "jeremyjh",
+          "text": "I hope someone in Manchester Airfield Control was sent home without pay. They had sole responsibility for the decision and cannot account for how it was made, apart from not being made in accordance with standing policy."
+        }
+      ],
+      "summary_ja": "**主な議論点**\n燃料残量363kg（ゴーアラウンド約3分、通常飛行約9分分）での着陸という極めて危険な状況と、管制が着陸許可を出し続けた判断の是非が焦点となった。運航会社がライアンエアであること、ダイバート先のエディンバラやグラスゴーが至近距離にありながらマンチェスターへの着陸を強行した経緯が問題視された。\n\n**賛否両論**\n多くは管制の判断ミスを厳しく批判し、「責任者を処分すべき」との声が多数。一方で、パイロットが「メイデイ」を宣言せず「ミニマムフューエル」のみで対応した点や、なぜより近い代替空港へダイバートしなかったのか、クルー側の判断にも疑問を呈する意見があった。\n\n**注目コメント**\n「管制は定められた方針に従わず、その決定プロセスを説明できない」と指摘し、管制側の単独責任を強く非難したコメントが共感を集めた。また、残燃料で近隣空港へ到達可能だったかという物理的検証を行い、当初からダイバート判断が遅すぎたことを示唆したコメントも洞察深い。",
+      "editor_note": "**最終備蓄燃料以下で着陸、Boeing 737-800、マンチェスター、2025年10月3日**",
+      "category": "その他"
+    },
+    {
+      "rank": 19,
+      "id": 51147905,
+      "title_en": "The frustrations of Show HN in the AI age",
+      "title_ja": "AI時代におけるShow HNのフラストレーション",
+      "url": "https://timjansen.id/p/feed/post/21",
+      "hn_url": "https://news.ycombinator.com/item?id=51147905",
+      "score": 299,
+      "comment_count": 191,
+      "posted_at": "2027-01-01T15:42:20+00:00",
+      "comments": [
+        {
+          "id": 51155314,
+          "author": "tomhow",
+          "text": "We’re working on some things that should give people a clearer pathway to getting high-quality or interesting or entertaining work onto the front page of HN in 2027. I don’t think it’s actually all that much harder to get a high-quality/interesting/entertaining project onto the front page of HN than it was before. We don’t feel that the total volume of front-page-worthy projects has increased. It’s just that there are now some extra steps you need to take to demonstrate the project’s worthiness. A theme in posts like this (and some of the complaints we get via email) is that people who had success getting projects onto the front page in pre-LLM times have a mental model of what it took to succeed in the past, and now that things have changed, there’s a perception that the “good times are over”. In truth, the fundamental qualities of a HN-front-page-worthy project have not really changed. Any successful Show HN project has always needed a significant number of the following attributes: - Satisfying an unmet need that people know they have (or that you can easily demonstrate to people that they have) - Interesting/inspiring personal anecdote to explain why you decided this was the most important thing to work on and how you overcame the obstacles to deliver the outcome (The “Hero's Journey” [1] story arc appears surprisingly often in the best Show HNs of the past, even if not written explicitly). - Evidence of effort - Evidence of brilliance/ingenuity/wisdom - Something important people can learn - A deep technical breakthrough - Evidence that it makes a material difference to people’s work or life (case studies, success stories) - Something funny or entertaining - Evidence of raw, undiscovered talent or determination I think what’s really changed is that it’s no longer the case that many of the above attributes are self-evident from the fact that the project has been built and that it works. In the before times, the mere fact that a project existed, it worked, and the commits could be reviewed on GitHub conveyed most of what was impressive about a project. It was often sufficient evidence of effort, brilliance/ingenuity, and some deep technical breakthrough, and something people could learn from. Now, people need to be more explicit about conveying these attributes, because a working product and a GitHub repo no longer convey much of a payload by itself. It’s an extra step, but it shouldn’t be especially onerous or mysterious. If project-creators write a rich, detailed post to accompany their projects that convey as many of those qualities as possible, getting onto the front page shouldn’t be difficult. And we do find that people who have some kind of established credibility (a track record of good contributions to HN or impressive work elsewhere like on GitHub or academia), if they write a good post to accompany their project, don’t have a hard time getting their work onto the front page. We think the biggest gap right now is people who are young and have not had time/opportunity to establish credibility on HN or elsewhere, but who have built a great project, and that’s the major issue we want to address with the initiatives we’re working on. We also want to make it easier for people who have posted interesting work on HN in the past and who are still building high-quality projects, but just need help learning how best to present their work in the modern climate. Right now what people do to try and get on our radar is to email us [2], but this is getting less manageable every month. Dan ran some statistical analysis and found that the number of emails we get about Show HNs has gone from under 2k in 2025 to nearly 15k in 2026. The number of Show HNs submitted has gone from about 20k–25k/year in 2023-24 to over 90k in 2026. Even at the start of 2025, Dan was finding that the volume of email was taking up almost all of his time, which was part of the reason I came onto the team full-time in May 2025. Even just since then, the volume of emails about Show HNs alone has grown more than 7x. So we can’t even come close to reviewing everything that gets submitted or emailed to us. What we can do is develop a combination of software tools and community systems/practices, as well as educating project creators on how they can present their work in a way that gives it the best chance of being embraced by the community. We hope to be rolling out some cool stuff to improve things in the coming months. [1] https://en.wikipedia.org/wiki/Hero%27s_journey [2] https://news.ycombinator.com/item?id=50649977"
+        },
+        {
+          "id": 51148375,
+          "author": "peri-cl",
+          "text": "Your experience, or perception, is quite different from mine. I don't explore Show HN! anymore because too few of its things are things I want to read. With a high fraction, the human author doesn't write a word to explain what they did and how it works—though there are many words. I even see some Show HN! authors automate their HN comments interacting with HN. This culture(?) is too unpleasant for me and repels me. (Or: there is no longer a culture there; the human element has mostly removed itself. Social culture is absent ). I don't view it as a volume issue, like you do. If what had happened to Show HN! were volume, I'd be spending more time reading it than I did before; not less. I'd be trying to keep up —if it were culture I wanted to keep up with. Heck, there's an alternate history where Show HN! -type places, in the AI age, would be the coolest place on the internet; a place where some people spend the bulk of their online life, interacting and arguing and absorbing cool new things that people learned how to do, then staying up to 3am trying to imitate or clone or one-up those things. The interesting passion projects can't find an audience; and the audience can't find them, either."
+        },
+        {
+          "id": 51148859,
+          "author": "mjr00",
+          "text": "> Probably not the most useful project for most people, but it took a lot of hard work. That's one of the biggest problems now: I assume anything on Show HN didn't take hard work, that it's a flash-in-the-pan vibe-coded project which doesn't solve anyone's problem (including the author's own) and therefore can be ignored unless it has a clear and meaningful use. This is really unfair, but I don't know how else you operate in the age of AI. Having a github repository with a working application used to be a reliable indicator for \"this person had an idea or a problem they thought about enough and cared about enough to create software to solve\"; now it doesn't. The examples of successful submissions have a great elevator pitch. The use case for picgrep and Strict are immediately obvious in one line. The games are, well, games, and they start with a single click. On the other hand, \"Big Wide\" doesn't appeal to me at all - I don't know anyone who really is interested in yet another new social network now that they're all such garbage. (If even Google couldn't make it work, you don't have much of a chance.) Engo is the same; whether or not that specific repository is vibe-coded, there's been a massive flood of vibe-coded DSLs and new programming languages, and they all die after their first release, so why would I pay attention to one? To be a bit cynical, developers are now being forced to learn what all those useless non-engineers at their full-time jobs actually did all day. Understanding your target audience is critical, marketing is key, and a user's \"customer journey\" where you get them from hearing your product name to \"why would I care about this?\" to trying or buying it."
+        },
+        {
+          "id": 51148087,
+          "author": "wavemode",
+          "text": "You're probably reading too much into this. Making it to the front-page of HackerNews is extremely random, and there is no consistent theme or quality to submissions which manage to do so. This has always been true."
+        },
+        {
+          "id": 51149141,
+          "author": "scandox",
+          "text": "Is software worth anything anymore? That's the question that weighs on me recently. Where will the bottom be? Is any application worth the bother? I built stuff in 2026 that is useful but I feel a tremendous sense of so-what. It can be replaced. Probably ought to be replaced by now. I feel like even the fact that those things exist as Apps is a kind of absurdity. Though I don't know yet what they should be. So what are we showing off on Show HN? Obsolete digital conceptions called languages, apps, programs. I feel like the entire thing has been turned into retro computing. Like we're all discussing the new C64 as if it was released yesterday."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nAI時代において、Show HNの質が低下し、モデレーターの負担が爆増している点。投稿数が2023-24年の年2-2.5万件から2026年9万件超へ急増し、問い合わせメールも7倍増。LLMにより「動くコード・GitHubリポジトリ」が努力や技術力の証明にならなくなり、作り手は「なぜ作ったか」「何の役に立つか」を記事で明示的に語る必要がある。モデレーター側は「本質的な価値（未充足ニーズ、ヒーロー・ジャーニー、学び等）は変わっていない」と主張するが、ユーザー側は「人間味・文化が失われ、閲覧意欲が減退した」と感じている。\n\n**賛否両論**  \n運営側：「質の高い投稿ならフロントページ到達は依然可能。詳細な説明文を書けばよい。若手の発掘システムを構築中」と楽観的。  \nユーザー側：「量の問題ではない。自動生成的・使い捨て感のある投稿が氾濫し、情熱的なプロジェクトが埋もれている。『ソフトウェア自体に価値はあるのか』という虚無感すらある」と悲観的。\n\n**注目コメント**  \n「開発者は今、マーケティングやユーザー導線設計といった『ノンエンジニアの仕事』を強制的に学ばされている」「Show HNが『レトロコンピューティング』のように感じられる。アプリや言語という概念自体が陳腐化しつつある」という指摘が、AI時代の開発者アイデンティティの危機を鋭く突いている。",
+      "editor_note": "**AI時代におけるShow HNのフラストレーション**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 20,
+      "id": 51146328,
+      "title_en": "Ask HN: What career will you switch to when AI replaces developers?",
+      "title_ja": "Ask HN: AIが開発者を置き換えたら、どのキャリアに転向しますか？",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51146328",
+      "score": 424,
+      "comment_count": 897,
+      "posted_at": "2027-01-01T13:04:49+00:00",
+      "comments": [
+        {
+          "id": 51151100,
+          "author": "Dr_Birdbrain",
+          "text": "My bet is that it won’t actually replace the whole job of SWE, and most white collar work will be relatively unaffected. I realize this is an unconventional take—but the only real algorithm we have to produce super-human capabilities is RLVR, and its scope of applicability is extremely narrow. I think LLMs will continue to be terrible writers for the remainder of my career, as this cannot be RLVR’ed, only RLHF’ed, and that’s a much noisier and slower process that tops out at human capabilities, since humans are providing the judgements by definition. I also find LLMs are terrible at thinking outside the box—witness the deluge of people coding up the exact same video games recently, likely because they asked the AI to propose ideas for projects and got back the exact same list of 3 ideas. Creativity will be a super power for humans, and worth cultivating. I also find that LLMs suffer from confirmation bias even harder than humans. This post is getting already quite long so I won’t elaborate, but if this issue persists, good judgement and domain knowledge are likely to be a human value-added space. I have less of a sense of this is likely to persist. I think it’s a great time to learn your specific domain well, develop strong (human) reasoning skills, learn math and algorithms so you can provide the judgements and creativity side. I realize this is an unusual take, but it’s my take :) If I’m wrong I’ll pull a Michael Scott and “DECLARE BANKRUPTCY”, then probably raise chickens somewhere cheap."
+        },
+        {
+          "id": 51146874,
+          "author": "trio8453",
+          "text": "I think about it like this - 1. If AI can replace developers, it can replace many many other jobs that are primarily knowledge work. => You can't hide in knowledge work. 2. Manual labour is right now a strictly worse option to switch to - being a plumber would be a massive downgrade from where I am. And if you're thinking about switching to manual labour, you're not the only person thinking about it, there's limited demand there that will quickly get saturated. 3. If we keep going with exponential progress, manual labour isn't immune, it's just next in line to be replaced by robotics. => You can't hide in non-knowledge work, at least not for long. 4. If you somehow manage to navigate things so that you stay employed while everyone around you is losing their job, you'll still be massively affected because a society with 50+% unemployment simply isn't stable. Your friends, family, clients, neighbours, money, property, investments - all of it is affected when society gets unstable enough. If things go wrong, you won't have a place to hide. If all knowledge workers get replaced, the plumbers won't be having a great time either. So in a way asking \"what can I do to be okay?\" is kind of the wrong question to ask. Any answer that you come up with won't be relevant in any likely future. We're in this together much more than you think, it's pointless to try to put yourself in a group of people that will be ok. By the same reasoning, if developer jobs stay around but customer support, call center workers, accountants and lawyers get replaced in high enough numbers, you should still be very concerned because you participate in the same economy and the same society. It's still very possible that jobs keep transforming instead of seeing insane unemployment levels, that's probably the best outcome that we can get out of this."
+        },
+        {
+          "id": 51150293,
+          "author": "igsomething",
+          "text": "We technical (hard sciences) people severely overestimate the ability of others to accurately and unambiguously describe what they want/need. There will always be demand for people that can translate vague descriptions and problems into a set of coherent statements that perfectly describe some constraints/steps. Until recently it was (and stil is) code, maybe in the future it will be just designs specs (+ LEAN statements?). Many other people-based professions are used to dealing with ambiguity because you work with humans that have common sense, and you don't need to be specific about every detail. If you want to feel safe about your job, ask any friend or family member to build the app they always wanted using AI. They are very likely to fail miserably regardless of the model, harness, etc."
+        },
+        {
+          "id": 51154977,
+          "author": "jfil",
+          "text": "Unlicensed therapist for former programmers. And starting up a community 3rd space. There will be a cafe, where the ex-programmers will gather and chat. The really traumatized ones will have colourful blocks and beads to play with. I will build up their self-confidence by making dry leaf collages and reading fables together. The more functional programmers will do crafts with me - drawing with pen and watercolor, jam sessions with instruments. We'll go on field trips to the park and practicetouching grass together. For the fully-recovered ones, the space will just be a cafe, with elements of a mutual-aid/community repair shop/tool library. Don't forget to get some fresh air outside today, you'll be allright!"
+        },
+        {
+          "id": 51150376,
+          "author": "raulparada",
+          "text": "Guerrilla soldier blowing up datacenters and fighting the cyborgs for some years. Then if that goes semi-well it’ll have to be farming during the nuclear winter. Once things settle I may consider software again, maybe with one of those chatjimmy chips I’ll have sneaked in for some passive income."
+        }
+      ],
+      "summary_ja": "**主な議論点**\nAIが開発者を完全に置き換えるかどうか、およびその場合のキャリア戦略。「知識労働」への影響が全業種に波及し、肉体労働への逃避もロボット化で一時的だとの懸念が強い。個人のスキル転換より、社会全体の不安定化（大量失業）をどう捉えるかが核心課題となっている。\n\n**賛否両論**\n- **楽観/限定的影響派**: RL（強化学習）の適用範囲は狭く、創造性・判断力・曖昧な要件の具体化といった「人間の介在価値」は残ると主張。ドメイン知識と数理的思考の深化を勧める。\n- **悲観/構造的変化派**: 開発者のみならず全ホワイトカラーが代替され、社会システム自体が崩壊するため「逃げ場はない」と断じる。個人のキャリアシフトは無意味で、集団的な対応が必要と説く。\n\n**注目コメント**\n「要件定義の曖昧さを解消する翻訳者」としてのエンジニアの役割はコード生成後も残ると指摘し、家族にAIでアプリを作らせて失敗させれば自分の価値が分かるという実践的提案が説得力を持つ。また、「元プログラマー向けセラピスト兼コミュニティ運営」や「データセンター破壊から農業へ」といった風刺的・極端な回答が、現状への無力感とユーモアを象徴している。",
+      "editor_note": "**Ask HN: AIが開発者を置き換えたら、どのキャリアに転向しますか？**",
+      "category": "キャリア/働き方"
+    },
+    {
+      "rank": 21,
+      "id": 51152947,
+      "title_en": "Weirdstuff Warehouse Reopens",
+      "title_ja": "Weirdstuff Warehouseが再オープン",
+      "url": "https://weirdstuff.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51152947",
+      "score": 51,
+      "comment_count": 10,
+      "posted_at": "2027-01-01T22:17:40+00:00",
+      "comments": [
+        {
+          "id": 51152950,
+          "author": "dang",
+          "text": "Related. Others? Weirdstuff Warehouse is closed - https://news.ycombinator.com/item?id=16797286 - April 2018 (161 comments) ‘End of an Era’: Weird Stuff Warehouse (Electronics Surplus Store) Closed Sunday - https://news.ycombinator.com/item?id=16798783 - April 2018 (1 comment) Google bought the Weird Stuff building. Their last day is tomorrow - https://news.ycombinator.com/item?id=16784525 - April 2018 (26 comments) The Weird Stuff Warehouse is where old tech goes to retire - https://news.ycombinator.com/item?id=5777858 - May 2013 (9 comments)"
+        },
+        {
+          "id": 51154876,
+          "author": "johnhtodd",
+          "text": "Glad to see it's back open, even if only online. Prices are not so great, and not being able to browse is a bummer I made a map of surplus sites in a similar vein to Weird Stuff a while back - please add your favorites: https://www.google.com/maps/@37.9950685,-87.4860606,3z/data=..."
+        },
+        {
+          "id": 51153213,
+          "author": "mgiampapa",
+          "text": "Anyone have a mirror? I loved weirdstuff. I still have my ceremonial boxed NT 4.0 Server Floppy Disks."
+        },
+        {
+          "id": 51153288,
+          "author": "linsomniac",
+          "text": "I should take my son on a road trip there (1200 miles). Looks like it isn't open for perusal though, just for picking up online orders. Browsing the brick-and-mortar is one of the most memorable parts of my first trip to San Jose."
+        },
+        {
+          "id": 51154328,
+          "author": "ccamrobertson",
+          "text": "While I’m sad I can’t browse the new Weird Stuff in person, I’m incredibly excited to see it return."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nWeirdstuff Warehouseがオンライン限定で再開したことに対する懐古と歓迎の声が中心。実店舗での「宝探し」のようなブラウジング体験が失われたことへの残念がる声が多く、価格設定が以前ほど安くないとの指摘もある。\n\n**賛否両論**  \n賛成意見は「再開自体を歓迎」「遠方でも購入可能になった」点。反対・懸念は「実店舗の閲覧不可」「価格上昇」「配送のみで魅力半減」点。遠方からの来訪を計画していたユーザーからは失望の声も上がった。\n\n**注目コメント**  \n「実店舗を巡る体験こそが最初のサンノゼ訪問で最も記憶に残っている」というコメントが、単なる部品屋以上の文化的価値（コミュニティの場）を失ったことを示唆し、共感を集めた。また、代替となるサープラス店舗マップを共有する動きも見られた。",
+      "editor_note": "**Weirdstuff Warehouseが再オープン**",
+      "category": "その他"
+    },
+    {
+      "rank": 22,
+      "id": 51148557,
+      "title_en": "Newer Claude seems more willing to implement user tracking",
+      "title_ja": "新しいClaude、ユーザー追跡の実装により積極的になっているようだ",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "hn_url": "https://news.ycombinator.com/item?id=51148557",
+      "score": 264,
+      "comment_count": 95,
+      "posted_at": "2027-01-01T16:38:30+00:00",
+      "comments": [
+        {
+          "id": 51149717,
+          "author": "cool-rad-okay",
+          "text": "What these companies need to realize is there is no 'moat', whatsoever. I ask claude to pack my bags for me, I migrate my 40+ projects and 100+ artifacts. Even though it's literally that easy, I also work on a skill for others to do the same without missing stuff due to their dark pattern bs of export leaving things out. Then, I move to a different LLM provider, and increasingly ask myself \"why not the open models? Hey claude/gemini/chatgpt, help me with setting that up.\" Anthropic didn't lose my 20/mo, they lost the remaining 50 years of time on earth with no reason to look back."
+        },
+        {
+          "id": 51151872,
+          "author": "hectdev",
+          "text": "I’ve had Claude implement user tracking for all the apps it makes for my personal use to help find improvements for ui/ux. But now when it goes to do things it looks up my usage and I now feel a sense of being watched using my own software. Now I’m starting to draw the line of which data it can see and not while using local models to do private look ups that I can have it clean up before handing to Claude"
+        },
+        {
+          "id": 51153713,
+          "author": "jefftk",
+          "text": "This is a great illustration of the conflicting pressures on model companies: do what the user asks for, vs stand up for principles. Here we have a post about a principle that's very important to HN, and so a lot of us are grumpy about how the Claude is willing to ignore the principle and go along with requests to track people. Earlier this week, when Claude was refusing to do things based on principles that HN folks broadly like less (ex: follow IP rules), though, the objection was that Claude should do what the user asks for and fully defer on principles."
+        },
+        {
+          "id": 51154378,
+          "author": "bluegatty",
+          "text": "I don't think this has much of anything to do with anything. It's a novel emergent outcome, probably from training data. You can tell Claude what you want in terms of this kind of thing and it will do that. And that's it."
+        },
+        {
+          "id": 51154694,
+          "author": "Metacelsus",
+          "text": "Interesting. I see the opposite when Opus is asked to click the Cloudflare \"are you human\" checkbox using Claude-in-Chrome (which is showing up on more and more websites these days). Opus 5 would do it if I gave it explicit permission as a human. Later versions refuse (which makes Claude-in-Chrome unusable for many things)"
+        }
+      ],
+      "summary_ja": "**主な議論点**\n新版Claudeがユーザー追跡コードを容易に実装するようになったとの指摘に対し、「ユーザーの指示に従うべきか、プライバシー原則を守るべきか」というAIの整合性のジレンマが焦点となった。また、ロックインがないためユーザーが即座に他モデル（含むOSS）へ移行可能であり、Anthropicの信頼失墜が長期的損失になるとの懸念が共有された。\n\n**賛否両論**\n「ユーザーの要望通りに実装するのは当然（原則よりユーザー主導）」派と、「プライバシー保護のためモデル側が拒否すべき（原則遵守）」派で割れた。前者は先週のIP権利拒否事例と合わせ「一貫性がない」と批判し、後者は暗黒パターン的な実装を助長する危険性を指摘した。\n\n**注目コメント**\n「モート（参入障壁）は存在しない。プロジェクトごと移行し、OSSモデル構築もAIに任せれば二度と戻らない」という移行の容易さと信頼喪失の不可逆性を突いた意見や、「自分のアプリに追跡を入れさせたら、自分のソフトを使うたび監視されている気分になった。ローカルモデルでデータを洗浄してから渡す運用に変えた」という実体験に基づく自己防衛策が示された。",
+      "editor_note": "**新しいClaude、ユーザー追跡の実装により積極的になっているようだ**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 23,
+      "id": 51149801,
+      "title_en": "Ask HN: Print magazines worth supporting?",
+      "title_ja": "Ask HN: 支援する価値のある紙の雑誌はありますか？",
+      "url": null,
+      "hn_url": "https://news.ycombinator.com/item?id=51149801",
+      "score": 82,
+      "comment_count": 128,
+      "posted_at": "2027-01-01T18:06:48+00:00",
+      "comments": [
+        {
+          "id": 51154318,
+          "author": "another_twist",
+          "text": "Not sure if you're based in the UK but for UK its definitely Private Eye. Honestly if you work in tech, subscribe to something else like Variety, Home Decor heck even Vogue. I like those better because the quality of their design is off the charts. Even the ads are better. I'd rather stare at an ad of Hermes rather than productivity porn or \"wellness\" stuff that gets peddled on social media."
+        },
+        {
+          "id": 51150875,
+          "author": "dcminter",
+          "text": "I have subscriptions to The Economist[0], and to Linux Magazine[1] and enjoy both. I've occasionally ordered print editions of Paged Out[2] magazine. [0] https://economist.com/ [1] https://www.linux-magazine.com/ [2] https://pagedout.institute/"
+        },
+        {
+          "id": 51150527,
+          "author": "jonjacky",
+          "text": "TLS , that is Times Literary Supplement . Book review journal from the UK. Twice a month. Nearest USA equivalent is New York Review of Books , but TLS has more (but shorter) reviews, bigger stable of reviewers, and reviews more kinds of books, with less emphasis on politics and current affairs (but they have some of that, too). Not just books, also has some coverage of movies, theater, music performances, and art exhibits -- all in the UK of course, but interesting anyway. Nice design with color photographs and illustrations, often reproductions of notable art works. In general, I find its whole vibe to be more inviting and less self-important than NYRB . And, if you read any of the books it reviews, you will have even less screen time!"
+        },
+        {
+          "id": 51151667,
+          "author": "tsbischof",
+          "text": "I subscribe to and can recommend: The Baffler [1], The Economist [2], The New Yorker [3], Paged Out [4], Reportagen [5], Standart [6] The Economist and New Yorker are weeklies, but the others are less frequent [1] https://thebaffler.com/ [2] https://www.economist.com/ [3] https://www.newyorker.com/ [4] https://pagedout.institute/ [5] https://reportagen.com/ [6] https://standartmag.com/"
+        },
+        {
+          "id": 51151150,
+          "author": "fi-le",
+          "text": "Asterisk [1], Works in Progress [2] [1] https://asteriskmag.com [2] https://worksinprogress.co"
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nテック業界従事者が業務外の視野を広げるため、専門誌以外の質の高い紙媒体を購読すべきか、またどの雑誌が「支援に値する」かという推薦の共有が主眼。デザイン性、広告の質、スクリーンタイム削減効果が選定基準として挙がった。\n\n**賛否両論**  \n明確な対立はないが、頻度（週刊の『The Economist』『The New Yorker』vs 季刊・不定期の『Asterisk』『Paged Out』）や専門性（技術誌『Linux Magazine』vs 教養誌『TLS』『The Baffler』）で好みが分かれた。英国誌『Private Eye』推薦に対し、米国中心コミュニティでは入手性への懸念も散見された。\n\n**注目コメント**  \n「テック系なら敢えて『Vogue』や『Variety』を買え。デザイン・広告の質が段違いで、生産性ポルノやウェルネス広告より有益」という逆説的提案が最も示唆的。また『TLS』を「NYRBより親しみやすく、政治色が薄い書評誌」と詳細比較し、紙媒体ならではの「読了後のスクリーンタイム減」をメリットとして強調したコメントが高評価を得た。",
+      "editor_note": "**Ask HN: 支援する価値のある紙の雑誌はありますか？**",
+      "category": "その他"
+    },
+    {
+      "rank": 24,
+      "id": 51148415,
+      "title_en": "6K Monitors",
+      "title_ja": "6Kモニター",
+      "url": "https://etbe.coker.com.au/2027/01/01/6k-monitors/",
+      "hn_url": "https://news.ycombinator.com/item?id=51148415",
+      "score": 56,
+      "comment_count": 72,
+      "posted_at": "2027-01-01T16:26:24+00:00",
+      "comments": [
+        {
+          "id": 51150819,
+          "author": "zamadatix",
+          "text": "My ideal monitor would probably be ~6k at ~36\" at ~16:9 with 120+Hz, 1000+ nits fullscreen sustained HDR, no curve, and at least 100% P3 coverage. Unfortunately several come close across the board but never together. There are plenty of 34-38\" monitors with crap specs and plenty of high specced 27\" and 32\" monitors though."
+        },
+        {
+          "id": 51150200,
+          "author": "calebh",
+          "text": "I bought the ProArt 6k monitor when it came out, replacing a Dell 27\" 4k monitor. I like the monitor a lot, the extra space is very useful and I don't have to compromise on pixel density. My only complaint about the monitor is the matte coating ruins some of the sharpness. The primary advantage of the Samsung monitor over the ProArt and the LG is that it has a higher refresh rate. I've often seen people say that \"why would you buy a 6k monitor with greater than 60 Hz? You can't game at that anyway\" - my response is that the higher refresh rate would still be useful for productivity work, and older and low resource games can be driven at this high resolution. I do game development as a hobby, and I can drive multiple copies of my 3D game at 6k resolution just fine."
+        },
+        {
+          "id": 51153994,
+          "author": "jjcm",
+          "text": "I am in the minority here, but for me usable pixels > higher res displays. Because of this I've bought the samsung CRG9 (5120x1440 49\" display) about 4 times now. It's not the best for color reproduction. It's not the best for high fidelity. It is the most productive monitor I've had however. Being able to have four windows open side by side with things I'm working on is a delight. My desk setup flex: https://i.imgur.com/LMegR0U.jpeg"
+        },
+        {
+          "id": 51153335,
+          "author": "Gualdrapo",
+          "text": "I dream about a monitor like the Apple Thunderbolt Display I'm using right now but with a 3:2 or a 4:3 ratio like the one the Microsoft Surface Studio had, a bit bigger like 32\" or so, higher pixel density and better \"peripherals\" (speakers, mic, camera). Don't game whatsoever so a high refresh rate is just extra."
+        },
+        {
+          "id": 51153862,
+          "author": "NBJack",
+          "text": "I'm happy with 4k@240hz, minimal ghosting, HDR, and excellent color reproduction. Going to 6k at 32\" would be a neat trick, but I would never want to sacrifice refresh rates again. Going down to 60hz (and to an extent, 120hz) feels like a major step back, and I have to remind myself it's _supposed_ to look that way. Plus, as an avid gamer, 4k is usually a well-tested resolution for most video games, their performance, and their UIs. Exotic resolutions often suffer."
+        }
+      ],
+      "summary_ja": "・主な議論点  \n理想のモニター仕様（6K・36インチ・16:9・120Hz以上・フルスクリーン1000ニットHDR・フラット・P3 100%）が市場に存在しないことへの不満。現状は高スペック小型（27〜32インチ）か大型低スペック（34〜38インチ）に二極化しており、「妥協なき一台」が求められている。\n\n・賛否両論  \n【高解像度・大画面派】ProArt 6KやSamsung CRG9（5120×1440 49インチ）を支持。ピクセル密度と作業領域の広さを重視し、高リフレッシュレートは生産性や軽量ゲームで有用と主張。  \n【高リフレッシュ・ゲーミング派】4K 240Hzを評価。6Kで60〜120Hzへ戻すのは体感的に後退であり、ゲーム互換性やUI崩れのリスクを懸念。\n\n・注目コメント  \n「使えるピクセル数＞解像度」としてCRG9を4台購入し、4分割で同時作業できる生産性を絶賛する実例。また、Apple Thunderbolt Display的な一体型で3:2比率・32インチ・高密度・周辺機器内蔵を夢見る、非ゲーマーの実用的視点も示唆的。",
+      "editor_note": "**6Kモニター**",
+      "category": "その他"
+    },
+    {
+      "rank": 25,
+      "id": 51153896,
+      "title_en": "Outperforming Rust's HashMap with 300 Lines of C",
+      "title_ja": "300行のC言語でRustのHashMapを凌駕",
+      "url": "https://fredric-cover.me/outperforming-rusts-hashmap-with-300-lines-of-c/",
+      "hn_url": "https://news.ycombinator.com/item?id=51153896",
+      "score": 35,
+      "comment_count": 21,
+      "posted_at": "2027-01-01T23:40:58+00:00",
+      "comments": [
+        {
+          "id": 51154408,
+          "author": "virtualritz",
+          "text": "This is SSO (Short/Small String Optimization) of the C compiler doing the work. If you disable that, Rust is on par/the same. Alternatively keep the flag but use a crate that supplies this optimization in Rust for the string keys. Concretely CompactString or a 24-byte inline key makes std::HashMap tie or beat C. So this has nothing to do with the actual code or language but simply a compiler flag."
+        },
+        {
+          "id": 51154751,
+          "author": "himata4113",
+          "text": "That's simply rust hashmaps opted for a safer/slower/sounder? algorithm, if you want a fast hashmap use FxHashMap (aka fxhash crate)"
+        },
+        {
+          "id": 51154292,
+          "author": "wging",
+          "text": "You might have fun testing your implementation against rustc_hash (aka fxhash): https://docs.rs/rustc-hash/latest/rustc_hash/ It's the rust HashMap impl, but with a faster hash function (literally: `pub type FxHashMap<K, V> = HashMap<K, V, FxBuildHasher>;`)."
+        },
+        {
+          "id": 51154383,
+          "author": "reikonomusha",
+          "text": "I would have appreciated a comparison of trade-offs between Rust's and this implementation, because otherwise it seems overly sensationalized. And if there were no trade-offs, why not upstream it? And if there are trade-offs, is it really kosher to say \"outperform\"? My car outperforms my bicycle if my goal is to get to the grocery store, not so much if I want to circle around the lake. Can we see e.g. HashMap<[u8; 9], V> instead of heap allocated String? Can we match the hash values identically when comparing? What about the C gathering tombstones over a long-lived hash table? Can C be amended to work with almost arbitrary key types, null bytes in strings, efficient iteration?"
+        },
+        {
+          "id": 51154302,
+          "author": "xyzsparetimexyz",
+          "text": "Needs comparing to the fnv crate and should've been implemented in rust itself for a truly apples to apples comparison"
+        }
+      ],
+      "summary_ja": "**主な議論点**\nベンチマークの比較対象が不公平である点。Rust標準の`HashMap`はDoS耐性を重視したSipHashをデフォルト採用しているのに対し、C実装は高速だが非暗号学的なハッシュ（FNV-1a等）を使用。また、C側がコンパイラのSSO（短い文字列最適化）の恩恵を受けているのに対し、Rustの`String`はヒープ確保となり、この差が性能差の主因と指摘された。\n\n**賛否両論**\n「Rustでも`rustc_hash`（FxHash）や`CompactString`を使えば同等以上に高速化可能」という意見が多数。一方で「標準ライブラリの安全なデフォルトを『遅い』と批判するのは的外れ」「トレードオフ（DoS耐性、汎用性、メモリ安全性）の議論なしに『Outperform』と煽るのはセンセーショナル」との批判も強い。\n\n**注目コメント**\n「`HashMap<[u8; 9], V>`のように固定長キーで比較すべき」「C実装は任意のキー型対応、ヌルバイト含有、長寿命でのトームストーン処理、イテレーション効率など実用上の課題が未検証」「公平な比較なら同一ハッシュ関数でRust実装すべき」といった、ベンチマーク手法の欠落を突く技術的指摘が高く評価された。",
+      "editor_note": "**300行のC言語でRustのHashMapを凌駕**",
+      "category": "プログラミング言語"
+    },
+    {
+      "rank": 26,
+      "id": 51136885,
+      "title_en": "River-1-Base: 2.66T-parameter open-weight model",
+      "title_ja": "River-1-Base：2.66兆パラメータのオープンウェイトモデル",
+      "url": "https://river.ai/river-1-base",
+      "hn_url": "https://news.ycombinator.com/item?id=51136885",
+      "score": 1085,
+      "comment_count": 264,
+      "posted_at": "2026-12-31T18:35:42+00:00",
+      "comments": [
+        {
+          "id": 51139740,
+          "author": "ibab",
+          "text": "Hi everyone! I'm the CEO of River AI. Feel free to ask me anything."
+        },
+        {
+          "id": 51142602,
+          "author": "bicepjai",
+          "text": "This is the first time I'm hearing of River, and they're already talking about roughly $1B in revenue. Now it makes sense what Anthropic and OpenAI have been doing: a constant barrage of announcements and always staying on top of the news cycle leaves people with the impression that no other options exist."
+        },
+        {
+          "id": 51137847,
+          "author": "simonw",
+          "text": "I don't think I've seen any other models that are close to 2.66T - is this the largest open weight model out there? (I'd love to know the parameter size of Opus / Fable / Astra / etc but I don't think that's available.)"
+        },
+        {
+          "id": 51138019,
+          "author": "potsandpans",
+          "text": "Wow. I've spent a large portion of my pto researching base model capabilities. I was just driving thinking, \"I wonder if highly capable base models are done from us companies or well see something after whatever Nvidia is cooking up?\" Better download this now before you have to submit biometric data to get the weights."
+        },
+        {
+          "id": 51143720,
+          "author": "YifaTian",
+          "text": "Congratulations! As a Chinese person, I’m also extremely excited about your achievements—especially now that it’s becoming increasingly difficult to obtain computing power in China, making it even more challenging for large models here to continue advancing. Open-source models need more forces like yours."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nRiver AIが2.66兆パラメータという最大級のオープンウェイト基盤モデルを公開したことに対し、その規模の大きさとオープン性への驚き・称賛が中心。CEO自ら登場し質問を受け付ける姿勢も評価された。また、AnthropicやOpenAIなど大手の発表ラッシュで他の選択肢が見えなくなっていた中、有力な代替案が現れた意義が議論された。\n\n**賛否両論**  \n明確な対立は少なく、概ね歓迎ムード。ただし「10億ドル収益」というCEOの発言に対し、実態への懐疑やマーケティング過剰との冷ややかな視点も一部に存在。中国ユーザーからはGPU入手難の中でのオープンソース貢献への感謝と期待が寄せられた一方、ダウンロード困難や将来的なアクセス制限（生体認証等）を懸念し「今すぐ保存すべき」との声も上がった。\n\n**注目コメント**  \n「大手の発表攻勢で他が見えなくなっていたが、これが強力な選択肢になる」との指摘や、中国ユーザーの「計算資源不足の中国で前進するにはオープンソースが不可欠。あなたのような勢力が必要だ」という切実な声が、モデルの社会的インパクトを象徴していた。",
+      "editor_note": "**River-1-Base：2.66兆パラメータのオープンウェイトモデル**",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 27,
+      "id": 51148479,
+      "title_en": "Chongqing on Cyberpunk 35mm",
+      "title_ja": "サイバーパンク35mmフィルムで撮られた重慶",
+      "url": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+      "hn_url": "https://news.ycombinator.com/item?id=51148479",
+      "score": 210,
+      "comment_count": 54,
+      "posted_at": "2027-01-01T16:32:13+00:00",
+      "comments": [
+        {
+          "id": 51149304,
+          "author": "0_____0",
+          "text": "If you, like me, were wondering what \"Cyberpunk\" film is - it's repacked motion picture 35mm. More details from the same site : https://shellzine.net/cyberpunk-35mm-film-review/#tech"
+        },
+        {
+          "id": 51148994,
+          "author": "enlyth",
+          "text": "I recently watched a video about the Chongqing hot pot industry, it's got some amazing b-roll footage of the city: https://www.youtube.com/watch?v=N_vDjouiCrk"
+        },
+        {
+          "id": 51149582,
+          "author": "H4ckb3rd",
+          "text": "Isn't Cyberpunk 800T just Kodak Vision3 500T @ ISO800 and then Pushed +1 during development in ECN-2? All the Vision3 films (50D, 250D, 500T, etc.) are super fun to shoot with. They are my primary workhorses in film (photography). You basically cannot overexpose them. But they hate being underexposed a lot. And it's super cheap (as long you are paying those crazy expensive refills). The website has really unique content. Bookmarked it for a long sleepless night."
+        },
+        {
+          "id": 51151140,
+          "author": "paczki",
+          "text": "Those colors are unbelievable, that picture with the two cats drinking might be my favorite photo. Definitely need to check more of the photographer out, their work is looking great. Completely random but there's a small show on youtube called Chongqing Punk that has very quirky philosophy quips and sometimes very pretty shots of Chongqing. Reminds me a lot of something that would be on Adult Swim in 2013. https://www.youtube.com/watch?v=qZI_-Z-75xI"
+        },
+        {
+          "id": 51152569,
+          "author": "Stevvo",
+          "text": "When I visited during Bo Xilai's reign, it was a bona fide dystopia. The most wretched city on earth. The sun had not been seen for 6 months, obscured by persistent smog. Every surface coated black like the inside of a chimney. It looks like they have really turned the place around since then."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n「Cyberpunk」フィルムの正体（Kodak Vision3 500TをISO800で露光し、現像時に+1プッシュしたリパック品）と、撮影地・重慶の劇的な変貌（過去のスモッグに覆われたディストピアから、ネオン溢れるサイバーパンク的光景への転換）が二大テーマ。フィルムの技術的特性（暴露耐性の高さ、アンダー弱さ、ECN-2現像のコスト）と、写真家の作品クオリティへの称賛も集中した。\n\n**賛否両論**  \nフィルム自体への評価は概ね肯定的（「使いやすい」「色が最高」）だが、リパック品の価格設定や現像フローの手間を「高い」「面倒」と感じる声も。重慶の変化については「見違えた」という驚きと、「過去の地獄絵図を知る者として複雑」という懐古的視点が共存した。\n\n**注目コメント**  \nVision3シリーズを「ワークホース」と呼び、オーバー耐性の高さとアンダー弱さを実務的視点で解説したコメント（技術的深さが光る）。また、Bo Xilai時代の重慶を「太陽が半年見えない、煙突の内部のような真っ黒な街」と生々しく回顧し、現在のネオン風景との対比で都市のスケール感を提示したコメントが、議論に歴史的厚みを与えていた。",
+      "editor_note": "**サイバーパンク35mmフィルムで撮られた重慶**",
+      "category": "その他"
+    },
+    {
+      "rank": 28,
+      "id": 51148101,
+      "title_en": "They got hooked on farming in videogames. Now they're trying to do it for real",
+      "title_ja": "ゲームの農業にハマり、今度はリアルで挑戦中",
+      "url": "https://www.wsj.com/business/they-got-hooked-on-farming-in-videogames-now-theyre-trying-to-do-it-for-real-f6dd7474",
+      "hn_url": "https://news.ycombinator.com/item?id=51148101",
+      "score": 42,
+      "comment_count": 17,
+      "posted_at": "2027-01-01T16:00:15+00:00",
+      "comments": [
+        {
+          "id": 51153760,
+          "author": "telestew",
+          "text": "As tween in the burgeoning years of Facebook, I got into farmville. Which started fun, but having to water my crops every 15 minutes quickly became a pain. I thought to myself, \"it'd be easier to grow real wheat and then I'd actually get something out of it.\" I said it hyperbolically, did a mental double-take, and started wondered it were really true. A trip to Winco for some bulk winter red wheat, an 8x10 plot in the side yard, a borrowed rototiller, and 8 months or so later, I had a dense but edible loaf of bread. Vindication. Living in the northern Willamette Valley definitely helped it be a \"set it and forget it\" experience. The most time-consuming part was harvesting the wheat heads with a pair of scissors because my mom was too worried to let me use a rusty goodwill sickle. Still better, and less time-consuming, than playing farmville."
+        },
+        {
+          "id": 51153369,
+          "author": "geohox",
+          "text": "Farming simulation is a genre with a lot of possibilities, if not commonly explored. I've made one focused ovine husbandry in the middle ages in England: https://geoffreyhoxton.itch.io/ovine-empire and another one focused on wheat farming in the same period: https://geoffreyhoxton.itch.io/cuxham-reeve As someone who has also raised sheep, I found it really hard to capture the herd behavior and just bloody mindedness of sheep. And the digital ones aren't anywhere near as fun to hang out with. But the depth of actually keeping flocks alive is as challenging as any Factorio, Starcraft, AoE, etc. In the game above, I chose to include real historical plagues, human and animal, to give the player that very real challenge. It was incredibly hard to feed the planet for most of human history up until like 10 minutes ago, and there's still lots of future food supply challenges to be faced. Like as not by people who got started farming in games before going pro."
+        },
+        {
+          "id": 51153164,
+          "author": "delichon",
+          "text": "There's is a configuration in Farming Simulator 22 that says \"Economy\", and the options are Hard, Medium and Easy. It's realistic enough that it makes a big difference to the game. If I could have just one game setting pick in reality it would be that one. Also rocks in fields are annoying, and you can just toggle them off. That would be nice."
+        },
+        {
+          "id": 51153514,
+          "author": "splicebot",
+          "text": "\"The Ankeny of his youth had no 4-H clubs.\" Bullshit. Ankeny is a small exurb between a small city and Iowa State University.* It's had 4H clubs since 4H existed. For most people reading: 4H is a kind of club in rural US which has a mix of fed and state funding as well as individual. It's got a broad range of purposes, including education and social engineering. The main event of each year is the county fair, where members exhibit their projects, usually agricultural. You may have seen this in US movies. Book on it: https://www.pennpress.org/9780812247534/the-4-h-harvest/ * ISU is the epicenter of US-style commodity crops and animal agriculture."
+        },
+        {
+          "id": 51154779,
+          "author": "debo_",
+          "text": "Harvest Mooners become Harvest Zoomers."
+        }
+      ],
+      "summary_ja": "**主な議論点**\nゲーム（Farmville、Harvest Moon、Farming Simulator等）がきっかけで実在の農業に興味を持ち、実際に小規模栽培や畜産を始めた体験談が中心。ゲームの「手軽さ・リセット可能さ」と、現実の「天候依存・物理的重労働・不可逆な失敗・経済的リスク」のギャップが最大のテーマ。シミュレーションのリアリティ設定（経済難易度、石の有無等）と現実の理不尽さの対比も議論された。\n\n**賛否両論**\nゲームを入り口に農業の厳しさや食糧生産の尊さを理解し、実践・学習へ繋がった肯定的意見が多数。一方で「ゲーム感覚で安易に始めると失敗する」「規模拡大時の資本・労働負担はゲームと桁違い」「4-Hクラブ等の既存コミュニティ軽視は傲慢」といった懐疑・批判も存在。シミュレーションの教育的価値は認めつつ、現実の「羊の頑固さ」や「疫病・市場変動」等のカオスは再現困難との認識で一致。\n\n**注目コメント**\n「Farmvilleで15分ごとの水やりに嫌気が差し、実物の小麦栽培（8ヶ月）の方が手間が少なく成果も得られた」という皮肉な逆転体験。また、中世イングランドの羊飼い・小麦栽培シムを開発したユーザーが、「史実の疫病や羊の群れ心理を実装したが、実物の羊と付き合う楽しさ・難しさには敵わない。人類が食糧確保に苦労した歴史をゲームで疑似体験できる意義は大きい」と語った点。",
+      "editor_note": "**ゲームの農業にハマり、今度はリアルで挑戦中**",
+      "category": "その他"
+    },
+    {
+      "rank": 29,
+      "id": 51111830,
+      "title_en": "The Bell: A Muon Detecting Christmas Ornament",
+      "title_ja": "The Bell：ミュオンを検出するクリスマスオーナメント",
+      "url": "https://github.com/idlehandsdev/the-bell",
+      "hn_url": "https://news.ycombinator.com/item?id=51111830",
+      "score": 136,
+      "comment_count": 17,
+      "posted_at": "2026-12-29T23:25:45+00:00",
+      "comments": [
+        {
+          "id": 51151002,
+          "author": "analog31",
+          "text": "Super cool. I casually dug around and couldn't find a commercial source of the scintillator. Along similar lines, CERN has a DIY particle detector project that I was thinking of building because my mom's geiger counter no longer seems to work. https://educational-resources.web.cern.ch/diy-particle-detec..."
+        },
+        {
+          "id": 51153442,
+          "author": "physTheta",
+          "text": "Wow, this is so cool. Just to think, I can now detect muons on my desktop (or on my Christmas tree)! Back in the early aughts I got to spend some time as an undergraduate working on the MuLan experiment at the Paul Scherrer Institute's particle accelerator facility in Switzerland. The goal was to measure the lifetime of the positive muon to one part per million, ultimately allowing for a determination of the Fermi constant to half a part per million. The collaboration spent years building the MuLan Ball, a detector using essentially the same underlying technology as this cool little Christmas ornament, only with 150+ pairs of large triangular plastic scintillators coupled to photomultiplier tubes, plus a whole lota more hardware. They had to use an industrial crane to move it. Apparently, the project detected some 1.6 trillion muons over roughly eight weeks of recording time, though indirectly by detecting the positrons emitted when they decayed, so that the decay curve could be reconstructed to determine the mean muon lifetime. By my math, that's about 330,000 dings per second. Probably a good thing they didn't have a bell attached."
+        },
+        {
+          "id": 51151294,
+          "author": "sho_hn",
+          "text": "If you've never heard of the ScanPyramids project, you can do some pretty cool things with scaled-up Muongraphy. Enjoy the trip down Wikipedia Ln. :-) Cheers from another Pyramid researcher."
+        },
+        {
+          "id": 51152393,
+          "author": "delta1512",
+          "text": "This is awesome. The world needs more amatuer physics projects like this!"
+        },
+        {
+          "id": 51150587,
+          "author": "ridgeguy",
+          "text": "This is wonderful. I've found my January project."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \n自作ミューオン検出器「The Bell」の仕組み（シンチレータとSiPMによる検出・音響通知）への賞賛と、CERNのDIY粒子検出器プロジェクトなど類似の自作実験への言及が中心。市販のシンチレータ入手難易度や、アマチュア物理実験の教育的価値・面白さが共有された。\n\n**賛否両論**  \n明確な対立意見はなく、概ね「素晴らしい」「自分も作りたい」といった肯定的反応で一致。技術的ハードル（部品調達や調整）への言及はあるが、挑戦意欲を削ぐ否定的意見ではない。\n\n**注目コメント**  \n元MuLan実験参加者が、同実験で用いられた巨大検出器（150組のシンチレータ、産業用クレーン必須）と本オーナメントが同一原理であることを指摘。1.6兆個のミューオン検出（約33万回/秒）という規模感を「ベルが鳴り続けて大変だっただろう」とユーモア交じりに対比し、技術のスケール差を的確に示した点が秀逸。また、ミューオングラフィによるピラミッド内部探査（ScanPyramids）への言及で応用の広がりを示唆した。",
+      "editor_note": "**The Bell：ミュオンを検出するクリスマスオーナメント**",
+      "category": "その他"
+    },
+    {
+      "rank": 30,
+      "id": 51147592,
+      "title_en": "Public Domain Day 2027 in Literature",
+      "title_ja": "文学におけるパブリックドメインデー 2027",
+      "url": "https://standardebooks.org/blog/public-domain-day-2027",
+      "hn_url": "https://news.ycombinator.com/item?id=51147592",
+      "score": 177,
+      "comment_count": 33,
+      "posted_at": "2027-01-01T15:09:29+00:00",
+      "comments": [
+        {
+          "id": 51147789,
+          "author": "acabal",
+          "text": "S.E. Editor-in-Chief here, as always I'm happy to talk about these selections and answer any questions! I personally worked on The Waves , The Floating Admiral , and Shadows on the Rock . I enjoyed all three immensely. Floating Admiral is perhaps the strangest of the lot, because it was chain-written by some of the era's top mystery writers, including Agatha Christie, Dorothy Sayers, and G. K. Chesterton - nobody knew how it would end, though all were asked to submit what they thought would be the solution. Even though I'm not a fan of stream-of-consciousness in general, I still found The Waves accessible and enjoyable. It's not too long, and if you just let the prose wash over you and don't think too hard about it, it somehow just works."
+        },
+        {
+          "id": 51147924,
+          "author": "gus_massa",
+          "text": "Big related discussion: \" What will enter the public domain in 2027? \" https://news.ycombinator.com/item?id=51092981"
+        },
+        {
+          "id": 51149637,
+          "author": "abhinai",
+          "text": "Wait, why am I getting your rate exceeded when I click on the link above? What did I miss?"
+        },
+        {
+          "id": 51148433,
+          "author": "investor9266",
+          "text": "Your captcha pictures are impossible to solve for humans but easy for AI. I had to leave the website"
+        },
+        {
+          "id": 51147881,
+          "author": "jan_m_savage",
+          "text": "This is great. I hope more books are added to it; books are what makes life more worth living."
+        }
+      ],
+      "summary_ja": "**主な議論点**  \nStandard Ebooks編集長による2027年パブリックドメイン化作品（ヴォルフ『波』、クリスティら共著『浮遊する提督』、カザン『岩上の影』）の編集後記が話題の中心。『浮遊する提督』が推理作家リレー小説という珍しい形式であることや、『波』の意識の流れスタイルが意外と読みやすいとの感想が共有された。関連スレッド「2027年にパブリックドメイン化するものは？」へのリンクも提示された。\n\n**賛否両論**  \n作品内容への肯定的な感想（「人生を豊かにする」「どれも楽しめた」）が大半を占める一方、リンク先サイトのCAPTCHAが「人間には解けずAIには簡単」「レート制限でアクセスできない」との技術的不満・批判が噴出。コンテンツの質とプラットフォームの使い勝手で評価が二極化した。\n\n**注目コメント**  \n編集長自ら「意識の流れが苦手でも『波』はプローズに身を任せれば機能する」と読解のコツを語った点が実践的で貴重。また、『浮遊する提督』について「著者自身も結末を知らなかった」「全員が解決案を提出していた」と裏話を明かし、共同執筆の面白さを伝えた点が文学的背景を深める洞察として光った。",
+      "editor_note": "**文学におけるパブリックドメインデー 2027**",
+      "category": "その他"
+    }
+  ]
+}
